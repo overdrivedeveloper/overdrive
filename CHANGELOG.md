@@ -1,5 +1,11 @@
 # Changelog
 
+## Update 21: Glossary and liquidation FAQ
+
+2026-12-19 (UTC) - [commit 128e17e2b1](https://github.com/overdrivedeveloper/overdrive/commit/128e17e2b179ab9854b21096e6ef7b375bdbd15e)
+
+Overdrive now has a glossary at https://get-overdrive.com/glossary and an FAQ at https://get-overdrive.com/faq. The glossary has short entries for gear, daily toll, the Governor, exit reserve, backers, power and spread. The FAQ answers four questions, including why holders are never liquidated and who can be. Each answer links to the glossary entry behind it. To check it, open both pages and follow the links between them.
+
 ## Update 20: Exit reserve gauge on the Governor page
 
 2026-12-19 (UTC) - [commit 25190eae9e](https://github.com/overdrivedeveloper/overdrive/commit/25190eae9e9fb13f3ebf283e463a5219f254cd1b)
