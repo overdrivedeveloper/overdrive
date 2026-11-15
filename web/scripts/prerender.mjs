@@ -49,6 +49,13 @@ export const ROUTES = [
     description: 'The same health state the API reports at /v1/health: healthy or degraded, and how many blocks the indexer is behind the chain.',
     canonical: '/status',
   },
+  {
+    path: '/calc',
+    file: 'calc.html',
+    title: 'Overdrive calculators - daily toll and gear move',
+    description: 'Work out the daily toll for a gear, and how a gear moves when the market moves. Figures are before trading costs and can be checked by hand.',
+    canonical: '/calc',
+  },
 ];
 
 const esc = (s) => s.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');

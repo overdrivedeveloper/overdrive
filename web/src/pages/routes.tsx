@@ -1,6 +1,7 @@
 import {useEffect, useState, type ReactNode} from 'react';
 import {service} from '../hooks/useTradeQuote';
 import {parseHealth, type StatusState} from '../lib/status';
+import {CalcPage} from './CalcPage';
 import {StatusView} from './StatusPage';
 
 function StatusRoute() {
@@ -16,4 +17,5 @@ function StatusRoute() {
 /** Small info pages, by path. App.tsx renders these without the landing chrome. */
 export const PAGE_ROUTES: Record<string, () => ReactNode> = {
   '/status': () => <StatusRoute />,
+  '/calc': () => <CalcPage />,
 };

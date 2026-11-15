@@ -29,6 +29,7 @@ const PAGES = [
   {file: 'dashboard.html', url: 'https://get-overdrive.com/dashboard', min: 150, copy: ['Pick a gear. Make your move.']},
   {file: 'roadmap.html', url: 'https://get-overdrive.com/roadmap', min: 150, copy: ['Update 1', 'Health route with indexer lag', 'Update 24', 'Launch recap page', 'Update 25', 'Staking opens: launch + 2 days', 'Launch + 2 days', 'Nothing else is promised past update 25.', 'Scheduled']},
   {file: 'status.html', url: 'https://get-overdrive.com/status', min: 5, copy: ['Status', 'The same health state the API reports at /v1/health.']},
+  {file: 'calc.html', url: 'https://get-overdrive.com/calc', min: 40, copy: ['Calculators', 'Daily toll', 'Gear move']},
 ];
 
 describe('pre-rendered public routes', () => {
