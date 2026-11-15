@@ -70,6 +70,20 @@ export const ROUTES = [
     description: 'The Governor keeps the exit reserve that pays sellers. This page shows how full it is, as a share of its floor.',
     canonical: '/governor',
   },
+  {
+    path: '/glossary',
+    file: 'glossary.html',
+    title: 'Overdrive glossary - gears, daily toll, the Governor',
+    description: 'The key terms, in plain words: gear, daily toll, the Governor, exit reserve, backers, power and spread.',
+    canonical: '/glossary',
+  },
+  {
+    path: '/faq',
+    file: 'faq.html',
+    title: 'Overdrive FAQ - why holders are never liquidated',
+    description: 'Short answers on why holders are never liquidated, whether a gear can fall to zero, who can be liquidated and what pays you when you sell.',
+    canonical: '/faq',
+  },
 ];
 
 const esc = (s) => s.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');

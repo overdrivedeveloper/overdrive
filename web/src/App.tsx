@@ -1,4 +1,4 @@
-import {useCallback, useEffect, useLayoutEffect, useState} from 'react';
+import {useCallback, useEffect, useLayoutEffect, useState, type ReactNode} from 'react';
 import {Nav} from './components/Nav';
 import {Loader} from './components/Loader';
 import {useReducedMotion} from './hooks/useReducedMotion';
@@ -18,5 +18,5 @@ export default function App({initialPath}:{initialPath?:string}){const [path,set
  useEffect(()=>{const pop=()=>{const next=currentPath();if(next!==path){setPath(next);window.scrollTo(0,0)}};window.addEventListener('popstate',pop);return()=>window.removeEventListener('popstate',pop)},[path]);
  useEffect(()=>{if(path!=='/')return;return startScroll(reduced)},[path,reduced]);
  const navigate=(next:string)=>{if(next===path){window.scrollTo({top:0,behavior:'smooth'});return}setTransition(true);window.setTimeout(()=>{history.pushState({},'',next);setPath(next);window.scrollTo(0,0);setTransition(false)},reduced?0:160)};
- return <>{loading&&<Loader done={finish}/>}<div className={`route-content ${transition?'route-exit':''}`}>{path in PAGE_ROUTES?PAGE_ROUTES[path]!():path==='/'?<><Nav navigate={navigate}/><main><Hero reduced={reduced}/><OverdriveLanding navigate={navigate}/></main><div className="grain" aria-hidden/></>:path==='/roadmap'?<Roadmap navigate={navigate}/>:<OverdriveDashboard navigate={navigate}/>}</div></>
+ return <>{loading&&<Loader done={finish}/>}<div className={`route-content ${transition?'route-exit':''}`}>{path in PAGE_ROUTES?(PAGE_ROUTES as Record<string,()=>ReactNode>)[path]!():path==='/'?<><Nav navigate={navigate}/><main><Hero reduced={reduced}/><OverdriveLanding navigate={navigate}/></main><div className="grain" aria-hidden/></>:path==='/roadmap'?<Roadmap navigate={navigate}/>:<OverdriveDashboard navigate={navigate}/>}</div></>
 }

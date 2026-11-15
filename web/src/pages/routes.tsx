@@ -1,11 +1,13 @@
 import {useEffect, useState, type ReactNode} from 'react';
 import {service} from '../hooks/useTradeQuote';
 import {parseHealth, type StatusState} from '../lib/status';
+import type {PAGE_PATHS} from './paths';
 import {CalcPage} from './CalcPage';
 import {LiveStrip} from './LiveStrip';
 import {GearsView} from './GearsPage';
 import {tollSeries, type TollDay} from '../lib/tollChart';
 import {GovernorView} from './GovernorPage';
+import {FaqView, GlossaryView} from './GlossaryPage';
 import {StatusView} from './StatusPage';
 
 function StatusRoute() {
@@ -40,9 +42,11 @@ function GovernorRoute() {
 }
 
 /** Small info pages, by path. App.tsx renders these without the landing chrome. */
-export const PAGE_ROUTES: Record<string, () => ReactNode> = {
+export const PAGE_ROUTES: Record<(typeof PAGE_PATHS)[number], () => ReactNode> = {
   '/status': () => <StatusRoute />,
   '/gears': () => <GearsRoute />,
   '/governor': () => <GovernorRoute />,
+  '/glossary': () => <GlossaryView strip={<LiveStrip />} />,
+  '/faq': () => <FaqView strip={<LiveStrip />} />,
   '/calc': () => <CalcPage strip={<LiveStrip />} />,
 };

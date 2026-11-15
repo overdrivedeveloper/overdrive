@@ -32,6 +32,8 @@ const PAGES = [
   {file: 'calc.html', url: 'https://get-overdrive.com/calc', min: 40, copy: ['Calculators', 'Daily toll', 'Gear move']},
   {file: 'gears.html', url: 'https://get-overdrive.com/gears', min: 40, copy: ['Toll history', 'Honest limits', 'Holders are never liquidated.']},
   {file: 'governor.html', url: 'https://get-overdrive.com/governor', min: 10, copy: ['The Governor', 'The Governor keeps the exit reserve that pays sellers.']},
+  {file: 'glossary.html', url: 'https://get-overdrive.com/glossary', min: 100, copy: ['Glossary', 'Daily toll', 'Exit reserve']},
+  {file: 'faq.html', url: 'https://get-overdrive.com/faq', min: 100, copy: ['FAQ', 'Why are holders never liquidated?']},
 ];
 
 describe('pre-rendered public routes', () => {
