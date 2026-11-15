@@ -50,6 +50,13 @@ export function createOverdriveService(config: ServiceConfig, fetchImpl: FetchLi
   const chain = String(config.chainId);
   return {
     config,
+    /** Raw health answer for the status page. /v1/health once it is released, else /health. */
+    health: async (signal?: AbortSignal): Promise<unknown> => {
+      for (const path of ['/v1/health', '/health']) {
+        try { const r = await fetchImpl(`${base}${path}`, {method: 'GET', signal}); if (r.ok) return await r.json(); } catch (e) { if ((e as {name?: string})?.name === 'AbortError') throw e; }
+      }
+      return null;
+    },
     marketList: (signal?: AbortSignal) => call<Snapshot<MarketGear[]>>('market.list', {chainId: chain}, undefined, signal),
     gearSnapshot: (gearId: string, signal?: AbortSignal) => call<Snapshot<GearSnapshot>>('gear.snapshot', {gearId, chainId: chain}, undefined, signal),
     tradeQuote: (input: QuoteInput, signal?: AbortSignal) => call<Quote>('trade.quote', undefined, input, signal),

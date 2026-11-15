@@ -7,7 +7,8 @@ import {Hero} from './sections/Hero';
 import {OverdriveLanding} from './sections/OverdriveLanding';
 import {OverdriveDashboard} from './sections/OverdriveDashboard';
 import {Roadmap} from './sections/Roadmap';
-export function routeFor(pathname:string){return pathname.startsWith('/dashboard')?'/dashboard':/^\/roadmap\/?$/.test(pathname)?'/roadmap':'/'}
+import {PAGE_ROUTES} from './pages/routes';
+export function routeFor(pathname:string){const p=pathname.replace(/\/$/,'')||'/';if(p in PAGE_ROUTES)return p;return p.startsWith('/dashboard')?'/dashboard':p==='/roadmap'?'/roadmap':'/'}
 function currentPath(){return routeFor(window.location.pathname)}
 // initialPath is set when the page was pre-rendered at build time (server render or hydration):
 // the first render then matches the static HTML, and the loader check runs before the first paint.
@@ -17,5 +18,5 @@ export default function App({initialPath}:{initialPath?:string}){const [path,set
  useEffect(()=>{const pop=()=>{const next=currentPath();if(next!==path){setPath(next);window.scrollTo(0,0)}};window.addEventListener('popstate',pop);return()=>window.removeEventListener('popstate',pop)},[path]);
  useEffect(()=>{if(path!=='/')return;return startScroll(reduced)},[path,reduced]);
  const navigate=(next:string)=>{if(next===path){window.scrollTo({top:0,behavior:'smooth'});return}setTransition(true);window.setTimeout(()=>{history.pushState({},'',next);setPath(next);window.scrollTo(0,0);setTransition(false)},reduced?0:160)};
- return <>{loading&&<Loader done={finish}/>}<div className={`route-content ${transition?'route-exit':''}`}>{path==='/'?<><Nav navigate={navigate}/><main><Hero reduced={reduced}/><OverdriveLanding navigate={navigate}/></main><div className="grain" aria-hidden/></>:path==='/roadmap'?<Roadmap navigate={navigate}/>:<OverdriveDashboard navigate={navigate}/>}</div></>
+ return <>{loading&&<Loader done={finish}/>}<div className={`route-content ${transition?'route-exit':''}`}>{path in PAGE_ROUTES?PAGE_ROUTES[path]!():path==='/'?<><Nav navigate={navigate}/><main><Hero reduced={reduced}/><OverdriveLanding navigate={navigate}/></main><div className="grain" aria-hidden/></>:path==='/roadmap'?<Roadmap navigate={navigate}/>:<OverdriveDashboard navigate={navigate}/>}</div></>
 }

@@ -42,6 +42,13 @@ export const ROUTES = [
     description: 'The 24 launch updates in release order, then staking opens 2 days after launch. An item shows LIVE only when its changelog entry exists. Nothing else is promised past update 25.',
     canonical: '/roadmap',
   },
+  {
+    path: '/status',
+    file: 'status.html',
+    title: 'Overdrive status - API health and indexer lag',
+    description: 'The same health state the API reports at /v1/health: healthy or degraded, and how many blocks the indexer is behind the chain.',
+    canonical: '/status',
+  },
 ];
 
 const esc = (s) => s.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
