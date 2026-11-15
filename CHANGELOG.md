@@ -1,5 +1,11 @@
 # Changelog
 
+## Update 16: Status page
+
+2026-12-19 (UTC) - [commit 32df2273b5](https://github.com/overdrivedeveloper/overdrive/commit/32df2273b5f8e7d1b1d3984c3afd128a19ad0494)
+
+Overdrive now has a status page at https://get-overdrive.com/status. It reads /v1/health and shows Healthy or Degraded in plain words, with the indexer lag in blocks. If the health answer cannot be read it says the status is unknown. To check it, open the page and compare it with https://api.get-overdrive.com/v1/health.
+
 ## Update 14: Runbook for each alert
 
 2026-12-19 (UTC) - [commit 6b3ef55202](https://github.com/overdrivedeveloper/overdrive/commit/6b3ef55202c5367cda121bef722e77f5791f28f7)
