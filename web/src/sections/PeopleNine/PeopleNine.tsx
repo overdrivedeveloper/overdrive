@@ -8,6 +8,7 @@ import {WalletConnectOption} from '../../components/WalletConnectOption';
 import {amountText, useTradeQuote} from '../../hooks/useTradeQuote';
 import {useBackerAction, useBackerVaults, useGearSnapshot, useGovernorSnapshot, useExitQueue, useMarketList, usePortfolioPositions, useSystemStatus, useTradeStatus} from '../../hooks/useLive';
 import {NOT_LIVE, closedSellView, exitValueRow, EXIT_VALUE_NOTE, feedLine, queuedSellLine, quoteAmountRows, quoteRefusal, reviewButton, ticketMarket, tollPctText, governorCards, hedgerMode, hedgingLine, listedMarkets, marketCount, marketLive, portfolioView, splitCatalog, tollLine, vaultsView} from '../../lib/live-view';
+import {buyGate} from '../../lib/market';
 import {I} from './icons';
 import '../../styles/tokens.css';
 import '../../styles/base.css';
@@ -40,7 +41,7 @@ function Modal({title,children,onClose}:{title:string;children:ReactNode;onClose
 function QuoteReview({trade,onClose,indexed,queue}:{trade:ReturnType<typeof useTradeQuote>;onClose:()=>void;indexed?:string;queue?:string}){
  const q=trade.quote;const r=trade.result;
  if(trade.loading)return <p>Asking the quote service for an executable price. Nothing is signed until you confirm.</p>;
- if(!q)return <><p>{trade.error?.message}</p><button className="od-primary" onClick={onClose}>Return to trade {I.up}</button></>;
+ if(!q)return <><p>{(trade.error&&buyGate(trade.error).note)||trade.error?.message}</p><button className="od-primary" onClick={onClose}>Return to trade {I.up}</button></>;
  const btn=reviewButton(r,trade.flow);const done=btn.done;const closed=closedSellView(q);const exitRow=exitValueRow(q,trade.exit);
  return <><p>{closed?closed.lead:'Review the exact amounts before your wallet asks for a signature.'}</p>
  {closed&&<dl className="od-quote-review">{closed.paths.map(o=><Fragment key={o.label}><dt>{o.label}</dt><dd>{o.rule}{o.current?' This quote.':''}</dd></Fragment>)}</dl>}
