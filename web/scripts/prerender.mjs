@@ -56,6 +56,13 @@ export const ROUTES = [
     description: 'Work out the daily toll for a gear, and how a gear moves when the market moves. Figures are before trading costs and can be checked by hand.',
     canonical: '/calc',
   },
+  {
+    path: '/gears',
+    file: 'gears.html',
+    title: 'Overdrive gears - toll history and honest limits',
+    description: 'Toll history for a gear, and what to know before you hold one. Holders are never liquidated; the cost of holding is a daily toll.',
+    canonical: '/gears',
+  },
 ];
 
 const esc = (s) => s.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');

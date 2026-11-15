@@ -57,6 +57,11 @@ export function createOverdriveService(config: ServiceConfig, fetchImpl: FetchLi
       }
       return null;
     },
+    /** Toll and value series for one gear over a range (7d, 30d, ...), from the released history route. */
+    gearHistory: async (id: string, range: string, signal?: AbortSignal): Promise<{points: {ts: string; tollPerSecWad: string}[]} | null> => {
+      try { const r = await fetchImpl(`${base}/v1/gears/${encodeURIComponent(id)}/history?range=${encodeURIComponent(range)}`, {method: 'GET', signal}); return r.ok ? await r.json() : null; }
+      catch (e) { if ((e as {name?: string})?.name === 'AbortError') throw e; return null; }
+    },
     marketList: (signal?: AbortSignal) => call<Snapshot<MarketGear[]>>('market.list', {chainId: chain}, undefined, signal),
     gearSnapshot: (gearId: string, signal?: AbortSignal) => call<Snapshot<GearSnapshot>>('gear.snapshot', {gearId, chainId: chain}, undefined, signal),
     tradeQuote: (input: QuoteInput, signal?: AbortSignal) => call<Quote>('trade.quote', undefined, input, signal),
