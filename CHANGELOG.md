@@ -1,5 +1,11 @@
 # Changelog
 
+## Update 18: Market strip and closed-market note
+
+2026-12-19 (UTC) - [commit 961f8d2009](https://github.com/overdrivedeveloper/overdrive/commit/961f8d20092e2d91a288af1e9054d274b9df3456)
+
+The Overdrive info pages (status, calculators, gears, Governor, glossary, FAQ and updates) now show a strip of small chips, one per market name: Open, Closed or Paused. A name shows Open if any of its gears can be bought now. In the buy form, when a quote is refused because the market is closed, the form now says when the market reopens (UTC) in place of a bare error. If buying is paused it says so. To check it, open https://get-overdrive.com/status on a weekend and read the chips, then ask for a quote on a US stock gear.
+
 ## Update 17: Toll and move calculators
 
 2026-12-19 (UTC) - [commit f7f7994d8c](https://github.com/overdrivedeveloper/overdrive/commit/f7f7994d8cfb5f8527e7c282bbce5954cfc72f09)
