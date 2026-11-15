@@ -1,5 +1,11 @@
 # Changelog
 
+## Update 20: Exit reserve gauge on the Governor page
+
+2026-12-19 (UTC) - [commit 25190eae9e](https://github.com/overdrivedeveloper/overdrive/commit/25190eae9e9fb13f3ebf283e463a5219f254cd1b)
+
+The Governor page at https://get-overdrive.com/governor now has a gauge for the exit reserve. It shows the reserve as a percent of its floor, for example 100% is the floor itself. If the reserve is below its floor, the gauge changes to a warning style and says sells may be queued until it recovers. If the figures are not available it says so. To check it, open the page and compare the percent with the ratio from /v1/governor/exit-reserve.
+
 ## Update 19: Gears page: toll history chart and honest limits
 
 2026-12-19 (UTC) - [commit c83b2c56e6](https://github.com/overdrivedeveloper/overdrive/commit/c83b2c56e6d4752cf30ed0fc5486e533db9923e3)
