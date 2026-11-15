@@ -63,6 +63,13 @@ export const ROUTES = [
     description: 'Toll history for a gear, and what to know before you hold one. Holders are never liquidated; the cost of holding is a daily toll.',
     canonical: '/gears',
   },
+  {
+    path: '/governor',
+    file: 'governor.html',
+    title: 'The Governor - exit reserve against its floor',
+    description: 'The Governor keeps the exit reserve that pays sellers. This page shows how full it is, as a share of its floor.',
+    canonical: '/governor',
+  },
 ];
 
 const esc = (s) => s.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');

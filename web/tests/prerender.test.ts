@@ -31,6 +31,7 @@ const PAGES = [
   {file: 'status.html', url: 'https://get-overdrive.com/status', min: 5, copy: ['Status', 'The same health state the API reports at /v1/health.']},
   {file: 'calc.html', url: 'https://get-overdrive.com/calc', min: 40, copy: ['Calculators', 'Daily toll', 'Gear move']},
   {file: 'gears.html', url: 'https://get-overdrive.com/gears', min: 40, copy: ['Toll history', 'Honest limits', 'Holders are never liquidated.']},
+  {file: 'governor.html', url: 'https://get-overdrive.com/governor', min: 10, copy: ['The Governor', 'The Governor keeps the exit reserve that pays sellers.']},
 ];
 
 describe('pre-rendered public routes', () => {
