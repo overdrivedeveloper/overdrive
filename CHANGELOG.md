@@ -1,5 +1,11 @@
 # Changelog
 
+## Update 19: Gears page: toll history chart and honest limits
+
+2026-12-19 (UTC) - [commit c83b2c56e6](https://github.com/overdrivedeveloper/overdrive/commit/c83b2c56e6d4752cf30ed0fc5486e533db9923e3)
+
+The Overdrive gears page at https://get-overdrive.com/gears now has a chart of a gear's daily toll over the last 30 days, using the last point of each UTC day. It shows TSLA-SPORT by default, and another gear with ?gear= in the address. If there is no data yet, the page says so in plain words. The page also lists the honest limits, including that a gear can fall toward zero and that holders are never liquidated. To check it, open the page and read the chart and the limits.
+
 ## Update 15: MCP dry run and session-limit refusal
 
 2026-12-19 (UTC) - [commit 3c14675b38](https://github.com/overdrivedeveloper/overdrive/commit/3c14675b38b08a46164a9d59f0239973a646b9fa)
