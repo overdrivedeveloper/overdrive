@@ -1,5 +1,11 @@
 # Changelog
 
+## Update 17: Toll and move calculators
+
+2026-12-19 (UTC) - [commit f7f7994d8c](https://github.com/overdrivedeveloper/overdrive/commit/f7f7994d8cfb5f8527e7c282bbce5954cfc72f09)
+
+Overdrive now has two calculators at https://get-overdrive.com/calc. One works out the daily toll for a gear from the market's yearly volatility. The other shows how a gear moves when the market moves, before toll and trading costs. Cruise and Sport are the two live gears, so they are the two you can pick. For Sport at 60 percent volatility the toll shows 0.099 percent per day. For Sport, a 10 percent market rise shows about +21 percent, and for Cruise about +15.4 percent. Both can be checked with a hand calculator.
+
 ## Update 16: Status page
 
 2026-12-19 (UTC) - [commit 32df2273b5](https://github.com/overdrivedeveloper/overdrive/commit/32df2273b5f8e7d1b1d3984c3afd128a19ad0494)
