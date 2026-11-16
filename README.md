@@ -21,6 +21,7 @@ sdk/              TypeScript client for the API (second deliverable, not yet pub
 sdk/mcp/          Agent MCP package (bundles app/src/mcp into one file) and its guide, MCP.md
 web/              Website and dashboard (Vite, React, Tailwind): landing page and the Overdrive dashboard, static build
 web/exit/         Standalone exit page: one static HTML file (build.mjs, lib.cjs, tests) that works with no website and no API
+guides/           Public guides, each checked against the code by a script in .github/scripts/: API quickstart, chain facts, gear maths, alert runbook
 security/         AUDITS.md (internal review history), coverage and mutation records, post-deploy check output
 .githooks/        pre-commit public guard and commit-msg guard
 .github/          CI workflows; scripts/ (ci-local.sh, quiet-run.sh, export-abis.sh, formal.sh, coverage, mutation and their tests)
