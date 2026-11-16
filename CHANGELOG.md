@@ -1,5 +1,11 @@
 # Changelog
 
+## Update 4: Toll and value history routes
+
+2026-12-19 (UTC) - [commit f95841d44f](https://github.com/overdrivedeveloper/overdrive/commit/f95841d44f4c3b30c578170e7280423c1d8387c3)
+
+Overdrive now has two history routes for each gear. /v1/gears/{id}/toll-history returns the daily toll, one row per UTC day, oldest first. /v1/gears/{id}/value-history returns the value per token for each hour that had a trade, oldest first. An unknown gear returns 404. The limit option is cut to 720 rows at most, never refused. To check it, call each route for a listed gear and for a made-up name.
+
 ## Fix: let released updates show as LIVE on the roadmap instead of expecting none
 
 2026-12-19 (UTC) - [commit f246201d89](https://github.com/overdrivedeveloper/overdrive/commit/f246201d89a2c59f42e594d94a06849d5ddf2c8a)
