@@ -1,5 +1,11 @@
 # Changelog
 
+## Update 13: MCP tools: toll estimate and explain quote
+
+2026-12-19 (UTC) - [commit d242536b5c](https://github.com/overdrivedeveloper/overdrive/commit/d242536b5c6ebe6cd345c3e00e749844deab310a)
+
+The Overdrive MCP server now has two more read tools. od_toll_estimate works out the daily toll from a power and a yearly volatility, or from a gear name, using the same maths as the SDK helper. It is an estimate, not a quote. od_explain_quote gets a quote and describes it in plain words: the gear, the spread, the daily toll and whether it can run now. Nothing is sent. To check it, call od_toll_estimate with power 2 and sigma 0.6 and compare it with the offline SDK result.
+
 ## Fix: back out "test(contracts): move the out-of-band edge in the I5-1 fuzz test clear of the real band edge"
 
 2026-12-19 (UTC) - [commit 3d75411206](https://github.com/overdrivedeveloper/overdrive/commit/3d75411206bd518ba2d6569c61eae73229ec11fe)
