@@ -350,6 +350,121 @@
           "pauses"
         ]
       },
+      "MarketsStatus": {
+        "type": "object",
+        "properties": {
+          "asOfBlock": {
+            "type": "string"
+          },
+          "asOf": {
+            "type": "string",
+            "description": "ISO 8601 time."
+          },
+          "stale": {
+            "type": "boolean"
+          },
+          "decimals": {
+            "type": "object",
+            "properties": {
+              "usdg": {
+                "type": "number",
+                "enum": [
+                  6
+                ]
+              },
+              "token": {
+                "type": "number",
+                "enum": [
+                  18
+                ]
+              },
+              "value": {
+                "type": "number",
+                "enum": [
+                  18
+                ]
+              }
+            },
+            "required": [
+              "usdg",
+              "token",
+              "value"
+            ],
+            "description": "Decimals of raw amounts: USDG 6, gear tokens 18, WAD values 18."
+          },
+          "markets": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "symbol": {
+                  "type": "string"
+                },
+                "kind": {
+                  "type": "string",
+                  "enum": [
+                    "stock",
+                    "crypto"
+                  ]
+                },
+                "state": {
+                  "type": "string",
+                  "enum": [
+                    "open",
+                    "closed",
+                    "paused"
+                  ]
+                },
+                "session": {
+                  "type": "string",
+                  "enum": [
+                    "regular",
+                    "extended",
+                    "always_on",
+                    "closed"
+                  ]
+                },
+                "nextOpenUtc": {
+                  "type": [
+                    "string",
+                    "null"
+                  ],
+                  "description": "ISO 8601 time."
+                },
+                "nextCloseUtc": {
+                  "type": [
+                    "string",
+                    "null"
+                  ],
+                  "description": "ISO 8601 time."
+                },
+                "pauseReason": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                }
+              },
+              "required": [
+                "symbol",
+                "kind",
+                "state",
+                "session",
+                "nextOpenUtc",
+                "nextCloseUtc",
+                "pauseReason"
+              ]
+            }
+          }
+        },
+        "required": [
+          "asOfBlock",
+          "asOf",
+          "stale",
+          "decimals",
+          "markets"
+        ]
+      },
       "Config": {
         "type": "object",
         "properties": {
@@ -4499,6 +4614,27 @@
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/Status"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/markets/status": {
+      "get": {
+        "summary": "Which markets are open, closed or paused",
+        "description": "US stocks follow the 24/5 session calendar; crypto markets are always open. A pause (global or on that market) shows as paused.",
+        "tags": [
+          "system"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/MarketsStatus"
                 }
               }
             }
