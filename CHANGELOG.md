@@ -1,5 +1,11 @@
 # Changelog
 
+## Update 10: Scripts: daily toll table and chain facts check
+
+2026-12-19 (UTC) - [commit 7ad711d0d1](https://github.com/overdrivedeveloper/overdrive/commit/7ad711d0d16539bb8889c461f6b2d34f2da5c7ec)
+
+Two scripts are added to the public repo. .github/scripts/toll-table.sh prints the daily toll of Cruise and Sport at the volatilities you give (30, 45, 60 and 80 percent by default). .github/scripts/check-facts.sh checks that every external address in the deployment files is listed in guides/chain-facts.md. At 60 percent the table prints 0.099 percent per day for Sport and 0.037 for Cruise. To check it, clone the public repo and run both scripts.
+
 ## Update 9: SDK offline math helpers
 
 2026-12-19 (UTC) - [commit 9d8e248e4b](https://github.com/overdrivedeveloper/overdrive/commit/9d8e248e4be33453f4934bd989a3c605d1be04d0)
