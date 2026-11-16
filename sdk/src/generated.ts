@@ -289,6 +289,81 @@ export interface Operations {
       };
     };
   };
+  "GET /v1/gears/{id}/toll-history": {
+    path: { id: string; };
+    query: { limit?: number; };
+    responses: {
+      200: {
+        asOfBlock: string;
+        /** ISO 8601 time. */
+        asOf: string;
+        stale: boolean;
+        /** Decimals of raw amounts: USDG 6, gear tokens 18, WAD values 18. */
+        decimals: {
+          usdg: 6;
+          token: 18;
+          value: 18;
+        };
+        symbol: string;
+        limit: number;
+        days: Array<{
+          date: string;
+          /** ISO 8601 time. */
+          at: string;
+          tollPerDayBps: string;
+          holdersReceive: boolean;
+          tollPerSecWad: string;
+          nf: string;
+        }>;
+      };
+      400: {
+        error: "BAD_REQUEST" | "NOT_FOUND" | "RATE_LIMITED" | "STALE" | "PAUSED" | "CLOSED" | "CAP_REACHED" | "BELOW_MIN" | "RESERVE_FLOOR" | "UPSTREAM";
+        message: string;
+        reason?: string;
+      };
+      404: {
+        error: "BAD_REQUEST" | "NOT_FOUND" | "RATE_LIMITED" | "STALE" | "PAUSED" | "CLOSED" | "CAP_REACHED" | "BELOW_MIN" | "RESERVE_FLOOR" | "UPSTREAM";
+        message: string;
+        reason?: string;
+      };
+    };
+  };
+  "GET /v1/gears/{id}/value-history": {
+    path: { id: string; };
+    query: { limit?: number; };
+    responses: {
+      200: {
+        asOfBlock: string;
+        /** ISO 8601 time. */
+        asOf: string;
+        stale: boolean;
+        /** Decimals of raw amounts: USDG 6, gear tokens 18, WAD values 18. */
+        decimals: {
+          usdg: 6;
+          token: 18;
+          value: 18;
+        };
+        symbol: string;
+        limit: number;
+        hours: Array<{
+          /** ISO 8601 time. */
+          hour: string;
+          valuePerTokenWad: string;
+          trades: number;
+        }>;
+      };
+      400: {
+        error: "BAD_REQUEST" | "NOT_FOUND" | "RATE_LIMITED" | "STALE" | "PAUSED" | "CLOSED" | "CAP_REACHED" | "BELOW_MIN" | "RESERVE_FLOOR" | "UPSTREAM";
+        message: string;
+        reason?: string;
+      };
+      404: {
+        error: "BAD_REQUEST" | "NOT_FOUND" | "RATE_LIMITED" | "STALE" | "PAUSED" | "CLOSED" | "CAP_REACHED" | "BELOW_MIN" | "RESERVE_FLOOR" | "UPSTREAM";
+        message: string;
+        reason?: string;
+      };
+    };
+  };
   "GET /v1/tolls": {
     responses: {
       200: {
@@ -1609,6 +1684,8 @@ export const OPERATION_KEYS: readonly OperationKey[] = [
   "GET /v1/gears",
   "GET /v1/gears/{id}",
   "GET /v1/gears/{id}/history",
+  "GET /v1/gears/{id}/toll-history",
+  "GET /v1/gears/{id}/value-history",
   "GET /v1/tolls",
   "GET /v1/tolls/formula",
   "GET /v1/quote",

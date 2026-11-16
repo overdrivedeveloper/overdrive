@@ -15,6 +15,7 @@ import { registerConfigRoutes } from "./routes/config";
 import { registerExitRoutes } from "./routes/exit";
 import { registerFeeRoutes } from "./routes/fees";
 import { registerGearHistoryRoutes } from "./routes/gear-history";
+import { registerSeriesHistoryRoutes } from "./routes/series-history";
 import { registerGearRoutes } from "./routes/gears";
 import { registerGovernorHistoryRoutes } from "./routes/governor-history";
 import { registerGovernorRoutes } from "./routes/governor";
@@ -109,6 +110,7 @@ export function createApiApp(deps: ApiDependencies, options: { compat?: boolean 
   registerConfigRoutes(app, deps);
   registerGearRoutes(app, deps);
   registerGearHistoryRoutes(app, deps);
+  registerSeriesHistoryRoutes(app, deps);
   registerTollRoutes(app, deps);
   registerQuoteRoutes(app, deps, quotes);
   registerIntentRoutes(app, deps, quotes);

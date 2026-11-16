@@ -1011,6 +1011,182 @@
           "points"
         ]
       },
+      "TollHistory": {
+        "type": "object",
+        "properties": {
+          "asOfBlock": {
+            "type": "string"
+          },
+          "asOf": {
+            "type": "string",
+            "description": "ISO 8601 time."
+          },
+          "stale": {
+            "type": "boolean"
+          },
+          "decimals": {
+            "type": "object",
+            "properties": {
+              "usdg": {
+                "type": "number",
+                "enum": [
+                  6
+                ]
+              },
+              "token": {
+                "type": "number",
+                "enum": [
+                  18
+                ]
+              },
+              "value": {
+                "type": "number",
+                "enum": [
+                  18
+                ]
+              }
+            },
+            "required": [
+              "usdg",
+              "token",
+              "value"
+            ],
+            "description": "Decimals of raw amounts: USDG 6, gear tokens 18, WAD values 18."
+          },
+          "symbol": {
+            "type": "string"
+          },
+          "limit": {
+            "type": "integer"
+          },
+          "days": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "date": {
+                  "type": "string"
+                },
+                "at": {
+                  "type": "string",
+                  "description": "ISO 8601 time."
+                },
+                "tollPerDayBps": {
+                  "type": "string"
+                },
+                "holdersReceive": {
+                  "type": "boolean"
+                },
+                "tollPerSecWad": {
+                  "type": "string"
+                },
+                "nf": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "date",
+                "at",
+                "tollPerDayBps",
+                "holdersReceive",
+                "tollPerSecWad",
+                "nf"
+              ]
+            }
+          }
+        },
+        "required": [
+          "asOfBlock",
+          "asOf",
+          "stale",
+          "decimals",
+          "symbol",
+          "limit",
+          "days"
+        ]
+      },
+      "ValueHistory": {
+        "type": "object",
+        "properties": {
+          "asOfBlock": {
+            "type": "string"
+          },
+          "asOf": {
+            "type": "string",
+            "description": "ISO 8601 time."
+          },
+          "stale": {
+            "type": "boolean"
+          },
+          "decimals": {
+            "type": "object",
+            "properties": {
+              "usdg": {
+                "type": "number",
+                "enum": [
+                  6
+                ]
+              },
+              "token": {
+                "type": "number",
+                "enum": [
+                  18
+                ]
+              },
+              "value": {
+                "type": "number",
+                "enum": [
+                  18
+                ]
+              }
+            },
+            "required": [
+              "usdg",
+              "token",
+              "value"
+            ],
+            "description": "Decimals of raw amounts: USDG 6, gear tokens 18, WAD values 18."
+          },
+          "symbol": {
+            "type": "string"
+          },
+          "limit": {
+            "type": "integer"
+          },
+          "hours": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "hour": {
+                  "type": "string",
+                  "description": "ISO 8601 time."
+                },
+                "valuePerTokenWad": {
+                  "type": "string"
+                },
+                "trades": {
+                  "type": "integer"
+                }
+              },
+              "required": [
+                "hour",
+                "valuePerTokenWad",
+                "trades"
+              ]
+            }
+          }
+        },
+        "required": [
+          "asOfBlock",
+          "asOf",
+          "stale",
+          "decimals",
+          "symbol",
+          "limit",
+          "hours"
+        ]
+      },
       "Tolls": {
         "type": "object",
         "properties": {
@@ -4822,6 +4998,136 @@
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/GearHistory"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/gears/{id}/toll-history": {
+      "get": {
+        "summary": "Daily toll history of a gear",
+        "description": "One row per UTC day, the last indexed accrual of that day, oldest first.",
+        "tags": [
+          "gears"
+        ],
+        "parameters": [
+          {
+            "schema": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 80
+            },
+            "required": true,
+            "name": "id",
+            "in": "path"
+          },
+          {
+            "schema": {
+              "type": "integer",
+              "exclusiveMinimum": 0,
+              "default": 30,
+              "description": "Newest rows to return, at most 720; a larger number is cut to 720."
+            },
+            "required": false,
+            "description": "Newest rows to return, at most 720; a larger number is cut to 720.",
+            "name": "limit",
+            "in": "query"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TollHistory"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/gears/{id}/value-history": {
+      "get": {
+        "summary": "Hourly value per token of a gear",
+        "description": "One row per UTC hour that had a trade: the last traded value per token in that hour, oldest first.",
+        "tags": [
+          "gears"
+        ],
+        "parameters": [
+          {
+            "schema": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 80
+            },
+            "required": true,
+            "name": "id",
+            "in": "path"
+          },
+          {
+            "schema": {
+              "type": "integer",
+              "exclusiveMinimum": 0,
+              "default": 168,
+              "description": "Newest rows to return, at most 720; a larger number is cut to 720."
+            },
+            "required": false,
+            "description": "Newest rows to return, at most 720; a larger number is cut to 720.",
+            "name": "limit",
+            "in": "query"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ValueHistory"
                 }
               }
             }

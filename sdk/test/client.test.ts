@@ -30,6 +30,8 @@ const CALLS: Record<OperationKey, { run: (c: Overdrive) => Promise<unknown>; met
   "GET /v1/config": { run: (c) => c.config(), method: "GET", url: /^\/v1\/config$/ },
   "GET /v1/gears": { run: (c) => c.gears(), method: "GET", url: /^\/v1\/gears$/ },
   "GET /v1/gears/{id}": { run: (c) => c.gear("TSLA-SPORT"), method: "GET", url: /^\/v1\/gears\/TSLA-SPORT$/ },
+  "GET /v1/gears/{id}/toll-history": { run: (c) => c.gearTollHistory("TSLA-SPORT", { limit: 30 }), method: "GET", url: /^\/v1\/gears\/TSLA-SPORT\/toll-history\?limit=30$/ },
+  "GET /v1/gears/{id}/value-history": { run: (c) => c.gearValueHistory("TSLA-SPORT", { limit: 24 }), method: "GET", url: /^\/v1\/gears\/TSLA-SPORT\/value-history\?limit=24$/ },
   "GET /v1/gears/{id}/history": { run: (c) => c.gearHistory("TSLA-SPORT", { range: "30d" }), method: "GET", url: /^\/v1\/gears\/TSLA-SPORT\/history\?range=30d$/ },
   "GET /v1/tolls": { run: (c) => c.tolls(), method: "GET", url: /^\/v1\/tolls$/ },
   "GET /v1/tolls/formula": { run: (c) => c.tollFormula(), method: "GET", url: /^\/v1\/tolls\/formula$/ },

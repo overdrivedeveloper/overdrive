@@ -16,7 +16,7 @@ export interface GearView {
   sellMode: "instant" | "instant_min"; pausedBy: string | null;
 }
 
-const round6 = (wad: bigint): string => tollBpsText(((wad + 5n * 10n ** 7n) / 10n ** 8n) * 10n ** 8n); // 6 decimals of a bp
+export const round6 = (wad: bigint): string => tollBpsText(((wad + 5n * 10n ** 7n) / 10n ** 8n) * 10n ** 8n); // 6 decimals of a bp
 
 export function symbolOf(deployment: Deployment, id: string): string {
   return deployment.gears.find((g) => g.id.toLowerCase() === id.toLowerCase())?.symbol ?? id;

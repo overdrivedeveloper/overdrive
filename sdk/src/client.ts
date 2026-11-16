@@ -128,6 +128,10 @@ export class Overdrive {
 
   // ------------------------------------------------------------------ the Governor, exit reserve and risk
   governor() { return this.get<Response200<"GET /v1/governor">>("/v1/governor"); }
+  /** Daily toll of a gear, oldest first (limit 1 to 720, default 30). */
+  gearTollHistory(id: string, query: { limit?: number } = {}) { return this.get<Response200<"GET /v1/gears/{id}/toll-history">>(`/v1/gears/${enc(id)}/toll-history${queryString(query)}`); }
+  /** Hourly value per token of a gear, oldest first (limit 1 to 720, default 168). */
+  gearValueHistory(id: string, query: { limit?: number } = {}) { return this.get<Response200<"GET /v1/gears/{id}/value-history">>(`/v1/gears/${enc(id)}/value-history${queryString(query)}`); }
   governorHistory(query: { range?: Range } = {}) { return this.get<Response200<"GET /v1/governor/history">>(`/v1/governor/history${queryString(query)}`); }
   exit() { return this.get<Response200<"GET /v1/exit">>("/v1/exit"); }
   fees() { return this.get<Response200<"GET /v1/fees">>("/v1/fees"); }
