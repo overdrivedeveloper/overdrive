@@ -1,5 +1,11 @@
 # Changelog
 
+## Update 7: SDK read helpers
+
+2026-12-19 (UTC) - [commit 07137e94ed](https://github.com/overdrivedeveloper/overdrive/commit/07137e94ed3f8c1709541f171350de3eb2bf2506)
+
+The Overdrive SDK can now read toll history, market status, the exit reserve and the Governor's exposure. The helpers are readTollHistory, readLatestToll, readMarkets, readMarket, readOpenMarkets, readExitReserve, isReserveAboveFloor, readExposure and readExposureFor, and each returns typed rows. To check it, build the SDK from the public repo, call a helper against the public API and compare it with the matching route.
+
 ## Update 6: Cache headers and a clear 429
 
 2026-12-19 (UTC) - [commit becc265334](https://github.com/overdrivedeveloper/overdrive/commit/becc2653343d28ab40807caef3d8b7a01580f8b7)
