@@ -12,3 +12,6 @@ export { readMarkets, readMarket, readOpenMarkets } from "./markets.js";
 export type { MarketRow } from "./markets.js";
 export { readExitReserve, isReserveAboveFloor, readExposure, readExposureFor } from "./governor.js";
 export type { ExitReserveLevel, ExposureRow } from "./governor.js";
+export { GEAR_POWERS, TOLL_DAYS_PER_YEAR, dailyToll, dailyTollBps, dailyTollFor, holdersReceiveToll } from "./tollMath.js";
+export type { GearName } from "./tollMath.js";
+export { valueMove, valueMoveFor, asPercent } from "./valueMath.js";
