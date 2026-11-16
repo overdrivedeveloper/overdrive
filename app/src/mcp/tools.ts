@@ -2,6 +2,7 @@ import { formatUnits, getAddress, type Address, type Hex } from "viem";
 import { z } from "zod";
 import { ToolError, type ApiClient } from "./api-client";
 import { encodeRouterCall, routerCallFromIntent, sendRouterCall, type AgentRuntime, type BackPlan, type Intent, type Mode, type RouterCall } from "./agent";
+import type { SessionLimit } from "./guards";
 import { ESTIMATE_TOOLS } from "./estimate-tools";
 import { READ_INFO_TOOLS } from "./read-tools";
 import { assertPinned, type PinnedDeployment, type ServedConfig } from "./pinned";
@@ -15,6 +16,8 @@ export interface ToolContext {
   readonly agent: AgentRuntime | undefined;
   readonly mode: Mode;
   readonly defaultOwner: Address | undefined;
+  /** Optional per-session spend cap (guards.ts). */
+  readonly sessionLimit?: SessionLimit;
   readonly router: Address | undefined;
   readonly pin: PinnedDeployment | undefined;
   readonly now: () => number;
@@ -37,6 +40,7 @@ const address = z.string().regex(/^0x[0-9a-fA-F]{40}$/);
 const gearName = z.string().min(1).max(80).regex(/^[A-Za-z0-9./_-]+$/).describe("Gear symbol such as TSLA-SPORT, or its bytes32 id.");
 const slippageBps = z.number().int().min(0).max(1_000).optional().describe("Allowed price move in basis points. Default 50.");
 const deadlineSeconds = z.number().int().min(30).max(3_600).optional().describe("Seconds the order stays valid. Default 300.");
+const dryRun = z.boolean().optional().describe("When true, show the quote and what would be ordered, and build and send nothing.");
 const owner = address.optional().describe("Account the position belongs to. Defaults to the configured owner.");
 const BLOCKED = new Set(["CLOSED", "PAUSED", "CAP_REACHED", "STALE", "BELOW_MIN", "RESERVE_FLOOR", "UPSTREAM", "QUEUED"]);
 
@@ -107,6 +111,7 @@ async function finish(context: ToolContext, prepared: Prepared, extra: Record<st
   const { call, router, owner: ownerAddress } = prepared;
   if (context.mode === "send" && context.agent) {
     const { txHash } = await sendRouterCall(context.agent, router, call, ownerAddress);
+    if (call.spendUsdg > 0n) context.sessionLimit?.record(call.spendUsdg);
     return { action: call.kind, status: "sent", txHash, router, owner: ownerAddress, agent: context.agent.account.address, ...extra };
   }
   return {
@@ -115,7 +120,7 @@ async function finish(context: ToolContext, prepared: Prepared, extra: Record<st
   };
 }
 
-async function trade(context: ToolContext, kind: "buy" | "sell", args: { gear: string; amount: string; slippageBps?: number | undefined; deadlineSeconds?: number | undefined; owner?: string | undefined }): Promise<unknown> {
+async function trade(context: ToolContext, kind: "buy" | "sell", args: { gear: string; amount: string; slippageBps?: number | undefined; deadlineSeconds?: number | undefined; owner?: string | undefined; dryRun?: boolean | undefined }): Promise<unknown> {
   requireAgent(context);
   const ownerAddress = ownerOf(context, args.owner);
   const config = await readConfig(context);
@@ -124,12 +129,27 @@ async function trade(context: ToolContext, kind: "buy" | "sell", args: { gear: s
   if (amount <= 0n) throw new ToolError("BAD_ARGUMENTS", "The amount must be above zero.");
   const slippage = BigInt(args.slippageBps ?? 50);
   const ttl = args.deadlineSeconds ?? 300;
+  if (kind === "buy") context.sessionLimit?.check(amount);
   const query = kind === "buy" ? `usdg=${amount}` : `tokens=${amount}`;
   const quote = record(await context.api.get(`/v1/quote?gear=${encodeURIComponent(gear.id)}&side=${kind}&${query}&account=${ownerAddress}`));
-  assertTradable(quote);
-  const quoted = BigInt(typeof quote.amountOut === "string" ? quote.amountOut : "0");
-  if (quoted <= 0n) throw new ToolError("NOT_EXECUTABLE", "The quote has no output.", { quote });
+  const quoted = BigInt(typeof quote.amountOut === "string" && /^\d+$/.test(quote.amountOut) ? quote.amountOut : "0");
   const minOut = (quoted * (10_000n - slippage)) / 10_000n;
+  if (args.dryRun === true) {
+    // Dry run: the quote and what would be asked of the router, with no intent requested and no transaction built or sent.
+    const code = typeof quote.code === "string" ? quote.code : null;
+    const blocked = quote.stale === true || quote.buyable !== true || (code !== null && BLOCKED.has(code)) || quote.sellMode === "queued" || quoted <= 0n;
+    const shown = kind === "buy"
+      ? { spendUsdg: human(amount, 6), minTokensOut: human(minOut, 18), expectedTokens: human(quoted, 18) }
+      : { sellTokens: human(amount, 18), minUsdgOut: human(minOut, 6), expectedUsdg: human(quoted, 6) };
+    return {
+      action: kind, status: "dry_run", dryRun: true, executable: !blocked, blockedCode: blocked ? (code && BLOCKED.has(code) ? code : quote.stale === true ? "STALE" : "NOT_EXECUTABLE") : null,
+      note: "Dry run: nothing was built, signed or sent. The owner's on-chain policy is checked only when a real order is sent.",
+      gear: gear.symbol, gearId: gear.id, amount: amount.toString(), expectedOut: quoted.toString(), minOut: minOut.toString(), display: shown, data: { quote },
+      ...(context.sessionLimit && kind === "buy" ? { sessionLimit: { limit: context.sessionLimit.limitUsdg.toString(), spent: context.sessionLimit.spent().toString() } } : {}),
+    };
+  }
+  assertTradable(quote);
+  if (quoted <= 0n) throw new ToolError("NOT_EXECUTABLE", "The quote has no output.", { quote });
   const intent = await context.api.post(`/v1/intent/${kind}`, { gear: gear.id, account: ownerAddress, [kind === "buy" ? "usdg" : "tokens"]: amount.toString(), minOut: minOut.toString(), deadlineSec: ttl, recipient: ownerAddress }) as Intent;
   const nowSec = BigInt(Math.floor(context.now() / 1000));
   const call = routerCallFromIntent(kind, intent, ownerAddress, { gearId: gear.id, minter: minterOf(context, config), amount, minOut, markets: gear.markets, deadlineWithin: [nowSec, nowSec + BigInt(ttl) + 120n] });
@@ -185,18 +205,18 @@ const quote = defineTool({
 
 const buy = defineTool({
   name: "od_buy_gear",
-  description: "Buy a gear for the owner through the agent router, inside the owner's on-chain policy (budget, per-trade limit, expiry, markets). Tokens go to the owner. In prepare mode returns calldata and sends nothing.",
-  input: z.object({ gear: gearName, usdg: rawInt, slippageBps, deadlineSeconds, owner }).strict(),
+  description: "Buy a gear for the owner through the agent router, inside the owner's on-chain policy (budget, per-trade limit, expiry, markets). Tokens go to the owner. In prepare mode returns calldata and sends nothing. With dry_run true nothing is built or sent. Refused with LIMIT_EXCEEDED above the session limit, if one is set.",
+  input: z.object({ gear: gearName, usdg: rawInt, slippageBps, deadlineSeconds, owner, dry_run: dryRun }).strict(),
   execution: true,
-  run: (context, args) => trade(context, "buy", { gear: args.gear, amount: args.usdg, slippageBps: args.slippageBps, deadlineSeconds: args.deadlineSeconds, owner: args.owner }),
+  run: (context, args) => trade(context, "buy", { gear: args.gear, amount: args.usdg, slippageBps: args.slippageBps, deadlineSeconds: args.deadlineSeconds, owner: args.owner, dryRun: args.dry_run }),
 });
 
 const sell = defineTool({
   name: "od_sell_gear",
-  description: "Sell gear tokens the owner holds, through the agent router, only when the owner's policy lets the agent sell. Proceeds go to the owner. A sell that can only be queued is refused. In prepare mode returns calldata and sends nothing.",
-  input: z.object({ gear: gearName, tokens: rawInt, slippageBps, deadlineSeconds, owner }).strict(),
+  description: "Sell gear tokens the owner holds, through the agent router, only when the owner's policy lets the agent sell. Proceeds go to the owner. A sell that can only be queued is refused. In prepare mode returns calldata and sends nothing. With dry_run true nothing is built or sent.",
+  input: z.object({ gear: gearName, tokens: rawInt, slippageBps, deadlineSeconds, owner, dry_run: dryRun }).strict(),
   execution: true,
-  run: (context, args) => trade(context, "sell", { gear: args.gear, amount: args.tokens, slippageBps: args.slippageBps, deadlineSeconds: args.deadlineSeconds, owner: args.owner }),
+  run: (context, args) => trade(context, "sell", { gear: args.gear, amount: args.tokens, slippageBps: args.slippageBps, deadlineSeconds: args.deadlineSeconds, owner: args.owner, dryRun: args.dry_run }),
 });
 
 const back = defineTool({
@@ -258,6 +278,7 @@ const back = defineTool({
       const policy = await agent.policy.read(ownerAddress, agent.account.address);
       if (policy && !policy.canBack) throw new ToolError("NOT_SUPPORTED_BY_POLICY", "The owner's policy does not allow backing. Nothing was sent.", { plan: { tx: { to: router, data: encodeRouterCall(call), value: "0" }, ...summary } });
     }
+    context.sessionLimit?.check(collateral);
     return finish(context, { call, router, owner: ownerAddress }, summary);
   },
 });

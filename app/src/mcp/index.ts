@@ -1,4 +1,5 @@
 import { createPublicClient, getAddress, http, isAddress, type Address } from "viem";
+import { createSessionLimit } from "./guards";
 import { chainGearReader, chainPolicyReader, createAgentRuntime, envPolicyReader, resolveMode, viemExecutor, type AgentRuntime, type ChainReader, type Executor, type GearReader, type Mode, type PolicyReader } from "./agent";
 import { createApiClient, ToolError, type ApiClient } from "./api-client";
 import type { McpSettings } from "./config";
@@ -82,7 +83,7 @@ export async function buildMcp(settings: McpSettings, overrides: McpOverrides = 
   const mode: Mode = await resolveMode(agent, settings.requestedMode, settings.owner);
   const limiter = createKeyedLimiter({ limit: settings.rateLimitPerMinute, windowMs: 60_000, ...(overrides.now ? { now: overrides.now } : {}) });
   const server = createMcpServer({
-    context: { api, agent: mode === "read_only" ? undefined : agent, mode, defaultOwner: settings.owner, router: pin?.router ?? settings.router, pin, now },
+    context: { api, agent: mode === "read_only" ? undefined : agent, mode, defaultOwner: settings.owner, ...(settings.sessionLimitUsdg === undefined ? {} : { sessionLimit: createSessionLimit(settings.sessionLimitUsdg) }), router: pin?.router ?? settings.router, pin, now },
     limiter, tools: toolsFor(mode), ...(overrides.version ? { version: overrides.version } : {}),
   });
   return { server, agent, mode };

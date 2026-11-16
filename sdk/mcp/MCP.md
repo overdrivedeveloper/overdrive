@@ -18,8 +18,8 @@ enforces the same rules on chain whatever this server does. One write at a time 
 the same remaining budget.
 
 ## Tools
-`od_gears {underlying?, power?}`, `od_quote {gear, side, usdg? | tokens?}`, `od_buy_gear {gear, usdg, slippageBps?, deadlineSeconds?, owner?}`,
-`od_sell_gear {gear, tokens, ...}`, `od_back {gear, collateralUsdg, mintTokens?, vaultId?, ...}`, `od_positions {owner?}`,
+`od_gears {underlying?, power?}`, `od_quote {gear, side, usdg? | tokens?}`, `od_buy_gear {gear, usdg, slippageBps?, deadlineSeconds?, owner?, dry_run?}`,
+`od_sell_gear {gear, tokens, dry_run?, ...}`, `od_back {gear, collateralUsdg, mintTokens?, vaultId?, ...}`, `od_positions {owner?}`,
 `od_governor {}`, `od_exit {}`, `od_list_gears {underlying?}`, `od_market_status {symbol?}`, `od_toll_estimate {power?, sigma?, gear?}` (offline daily toll, same maths as the SDK helper), `od_explain_quote {gear, side, usdg? | tokens?}` (a quote in plain words), `od_gear_info {gear}` (formula, limits and the plain note that a gear can fall toward zero). Amounts are raw integers (USDG 6 dp, tokens 18 dp); results add a human field.
 Every string that came from the API or the chain is returned inside a `data` field, never inside our own sentences.
 
@@ -33,7 +33,7 @@ gear's `collateralBps` (Race 250%) and the liquidation price first, and a new va
 ## Environment
 `OD_API_URL`, `AGENT_OWNER`, `AGENT_ROUTER`, `AGENT_RPC_URL`, `AGENT_CHAIN_ID`, `AGENT_KEYSTORE` + `AGENT_KEYSTORE_PASSWORD_FILE`
 (role `agent`; a raw `AGENT_KEY` is development only and refused under `NODE_ENV=production`), `AGENT_POLICY_FROM_ENV=1` with
-`AGENT_POLICY` (development only, refused in production), `MCP_MODE`, `MCP_RATE_LIMIT_PER_MINUTE` (60), `MCP_HTTP_HOST`,
+`AGENT_POLICY` (development only, refused in production), `MCP_MODE`, `MCP_RATE_LIMIT_PER_MINUTE` (60), `MCP_SESSION_LIMIT_USDG` (optional, raw 6 dp: the most USDG this server run may send; a buy or back over it is refused with `LIMIT_EXCEEDED` and the limit and amount), `MCP_HTTP_HOST`,
 `MCP_HTTP_PORT` (3102), `MCP_HTTP_TOKEN`, `MCP_ALLOWED_ORIGINS`, `MCP_TRUSTED_PROXIES`.
 
 ## Pinned deployment (R8)

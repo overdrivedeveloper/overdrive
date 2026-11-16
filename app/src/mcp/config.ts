@@ -35,6 +35,8 @@ const schema = z.object({
   AGENT_POLICY_FROM_ENV: flag,
   AGENT_POLICY: z.string().optional(),
   MCP_MODE: z.enum(["read_only", "prepare", "send"]).optional(),
+  // Optional cap on USDG spent through this server in one run (raw 6 dp). Unset = no extra cap beyond the on-chain policy.
+  MCP_SESSION_LIMIT_USDG: z.string().regex(/^\d{1,30}$/).optional(),
   MCP_RATE_LIMIT_PER_MINUTE: z.coerce.number().int().min(0).default(60),
   MCP_HTTP_HOST: z.string().default("127.0.0.1"),
   MCP_HTTP_PORT: z.coerce.number().int().min(1).max(65535).default(3102),
@@ -58,6 +60,7 @@ export interface McpSettings {
   /** Only set with AGENT_POLICY_FROM_ENV=1 (dev, never in production). */
   readonly policy: PolicyMirror | undefined;
   readonly policyFromEnv: boolean;
+  readonly sessionLimitUsdg: bigint | undefined;
   readonly rateLimitPerMinute: number;
   readonly httpHost: string;
   readonly httpPort: number;
@@ -110,7 +113,7 @@ export function loadMcpSettings(source: Record<string, string | undefined> = pro
     rpcUrl: v.AGENT_RPC_URL, chainId: v.AGENT_CHAIN_ID,
     // No key: read only, whatever was asked. A key with no stated mode asks for the most it may do.
     requestedMode: agentKey ? (v.MCP_MODE ?? "send") : "read_only",
-    policy, policyFromEnv, rateLimitPerMinute: v.MCP_RATE_LIMIT_PER_MINUTE,
+    policy, policyFromEnv, sessionLimitUsdg: v.MCP_SESSION_LIMIT_USDG === undefined ? undefined : BigInt(v.MCP_SESSION_LIMIT_USDG), rateLimitPerMinute: v.MCP_RATE_LIMIT_PER_MINUTE,
     httpHost: v.MCP_HTTP_HOST, httpPort: v.MCP_HTTP_PORT, httpToken: v.MCP_HTTP_TOKEN, allowedOrigins, clientAddress, forwardHeaders,
   };
 }
