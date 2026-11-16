@@ -1350,6 +1350,57 @@ export interface Operations {
       };
     };
   };
+  "GET /v1/governor/exit-reserve": {
+    responses: {
+      200: {
+        asOfBlock: string;
+        /** ISO 8601 time. */
+        asOf: string;
+        stale: boolean;
+        /** Decimals of raw amounts: USDG 6, gear tokens 18, WAD values 18. */
+        decimals: {
+          usdg: 6;
+          token: 18;
+          value: 18;
+        };
+        reserveUsdg: string;
+        floorUsdg: string;
+        /** Exit reserve divided by its floor, 4 decimal places. Under 1 means the reserve is below its floor and new buys wait. */
+        ratio: string | null;
+        aboveFloor: boolean;
+        ringFenced: boolean;
+        /** ISO 8601 time. */
+        readAt: string | null;
+        readAtBlock: string | null;
+      };
+    };
+  };
+  "GET /v1/governor/exposure": {
+    responses: {
+      200: {
+        asOfBlock: string;
+        /** ISO 8601 time. */
+        asOf: string;
+        stale: boolean;
+        /** Decimals of raw amounts: USDG 6, gear tokens 18, WAD values 18. */
+        decimals: {
+          usdg: 6;
+          token: 18;
+          value: 18;
+        };
+        names: Array<{
+          underlying: string;
+          delta: string;
+          gamma: string;
+          hedgeDelta: string;
+          residual: string;
+          /** ISO 8601 time. */
+          ledgerAt: string;
+          ledgerBlock: string;
+        }>;
+      };
+    };
+  };
   "GET /v1/exit": {
     responses: {
       200: {
@@ -1703,6 +1754,8 @@ export const OPERATION_KEYS: readonly OperationKey[] = [
   "POST /v1/intent/agent/revoke",
   "GET /v1/governor",
   "GET /v1/governor/history",
+  "GET /v1/governor/exit-reserve",
+  "GET /v1/governor/exposure",
   "GET /v1/exit",
   "GET /v1/backers/{address}",
   "GET /v1/vaults/{id}",

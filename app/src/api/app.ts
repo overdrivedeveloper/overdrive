@@ -17,6 +17,7 @@ import { registerFeeRoutes } from "./routes/fees";
 import { registerGearHistoryRoutes } from "./routes/gear-history";
 import { registerSeriesHistoryRoutes } from "./routes/series-history";
 import { registerGearRoutes } from "./routes/gears";
+import { registerGovernorReadRoutes } from "./routes/governor-reads";
 import { registerGovernorHistoryRoutes } from "./routes/governor-history";
 import { registerGovernorRoutes } from "./routes/governor";
 import { registerHolderRoutes } from "./routes/holder";
@@ -117,6 +118,7 @@ export function createApiApp(deps: ApiDependencies, options: { compat?: boolean 
   registerIntentActionRoutes(app, deps, quotes);
   registerGovernorRoutes(app, deps);
   registerGovernorHistoryRoutes(app, deps);
+  registerGovernorReadRoutes(app, deps);
   registerExitRoutes(app, deps);
   registerBackerRoutes(app, deps);
   registerAccountRoutes(app, deps);
