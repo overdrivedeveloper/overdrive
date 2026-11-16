@@ -1,5 +1,11 @@
 # Changelog
 
+## Update 11: SDK typed errors and polite retry
+
+2026-12-19 (UTC) - [commit 541e22463d](https://github.com/overdrivedeveloper/overdrive/commit/541e22463df259b8c7c61cf121e1eec6dc4cb9db)
+
+SDK errors on Overdrive now say what went wrong. Each API error code (such as RATE_LIMITED, CLOSED or STALE) maps to its own error class, and unknown codes map to the base OverdriveApiError. The SDK already waited and retried on 429. It now also retries 5xx answers (501 is not retried), 2 retries by default, with a retryBaseMs option for the pause. In the tests, a server that fails twice and then answers is handled on the third call. To check it, read the tests in the release.
+
 ## Update 10: Scripts: daily toll table and chain facts check
 
 2026-12-19 (UTC) - [commit 7ad711d0d1](https://github.com/overdrivedeveloper/overdrive/commit/7ad711d0d16539bb8889c461f6b2d34f2da5c7ec)
