@@ -7,9 +7,9 @@ Code: `app/src/mcp`. Package: `sdk/mcp/` (private, placeholder name, never publi
 ## Modes (R1)
 | Mode | When | Tools |
 |---|---|---|
-| `read_only` | No agent key, or `MCP_MODE=read_only`. The hosted `--http` server is always this and refuses any key. | `od_gears`, `od_quote`, `od_positions`, `od_governor`, `od_exit`, `od_list_gears`, `od_market_status`, `od_gear_info` |
-| `prepare` | A key, but no readable live policy on chain (or `MCP_MODE=prepare`). | all eleven; the write tools return calldata and never send |
-| `send` | A key and a live (unexpired, unrevoked) policy readable from the agent router. | all eleven; the write tools sign with the agent key and send |
+| `read_only` | No agent key, or `MCP_MODE=read_only`. The hosted `--http` server is always this and refuses any key. | `od_gears`, `od_quote`, `od_positions`, `od_governor`, `od_exit`, `od_list_gears`, `od_market_status`, `od_gear_info`, `od_toll_estimate`, `od_explain_quote` |
+| `prepare` | A key, but no readable live policy on chain (or `MCP_MODE=prepare`). | all thirteen; the write tools return calldata and never send |
+| `send` | A key and a live (unexpired, unrevoked) policy readable from the agent router. | all thirteen; the write tools sign with the agent key and send |
 
 The chain is the authority. Every write reads the policy again (budget left, per-trade limit, expiry, revocation, allowed
 markets) and refuses before signing with the contract's own error name (`MaxPerTradeExceeded`, `BudgetExceeded`,
@@ -20,7 +20,7 @@ the same remaining budget.
 ## Tools
 `od_gears {underlying?, power?}`, `od_quote {gear, side, usdg? | tokens?}`, `od_buy_gear {gear, usdg, slippageBps?, deadlineSeconds?, owner?}`,
 `od_sell_gear {gear, tokens, ...}`, `od_back {gear, collateralUsdg, mintTokens?, vaultId?, ...}`, `od_positions {owner?}`,
-`od_governor {}`, `od_exit {}`, `od_list_gears {underlying?}`, `od_market_status {symbol?}`, `od_gear_info {gear}` (formula, limits and the plain note that a gear can fall toward zero). Amounts are raw integers (USDG 6 dp, tokens 18 dp); results add a human field.
+`od_governor {}`, `od_exit {}`, `od_list_gears {underlying?}`, `od_market_status {symbol?}`, `od_toll_estimate {power?, sigma?, gear?}` (offline daily toll, same maths as the SDK helper), `od_explain_quote {gear, side, usdg? | tokens?}` (a quote in plain words), `od_gear_info {gear}` (formula, limits and the plain note that a gear can fall toward zero). Amounts are raw integers (USDG 6 dp, tokens 18 dp); results add a human field.
 Every string that came from the API or the chain is returned inside a `data` field, never inside our own sentences.
 
 Trades: the server asks the API for a quote and an unsigned `ODMinter` intent, checks that the calldata decodes to exactly
