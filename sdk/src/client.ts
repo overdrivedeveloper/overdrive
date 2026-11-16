@@ -88,6 +88,8 @@ export class Overdrive {
   health() { return this.get<Response200<"GET /health">>("/health"); }
   config() { return this.get<Response200<"GET /v1/config">>("/v1/config"); }
   status() { return this.get<Response200<"GET /v1/status">>("/v1/status"); }
+  /** /v1/health: ok or degraded with the indexer lag in blocks (health() is the plain liveness route). */
+  indexerHealth() { return this.get<Response200<"GET /v1/health">>("/v1/health"); }
   /** The OpenAPI 3.1 document this client was generated from. */
   openapi() { return this.get<Record<string, unknown>>("/openapi.json"); }
 

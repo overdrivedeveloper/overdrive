@@ -8,6 +8,7 @@ import { safeErrorSummary } from "../log";
 import { decodeChainLog, watchedAddresses, watchedStockTopics } from "./events";
 import { handleEvents, recordSkipped } from "./handlers/index";
 import { rollbackAfter, type RollbackSummary } from "./rollback";
+import { EventRate, lagOf } from "./metrics";
 import { takeSnapshot, type SnapshotReader } from "./snapshot";
 import type { BlockHeader, ChainEvent, ChainSource, IndexerContext, RpcLog } from "./types";
 import { asAddress, asBigInt, asNumber } from "./units";
@@ -61,6 +62,7 @@ export interface IndexerState {
   pendingSnapshot: boolean;
   lastSnapshotAt: number;
   lastBlockTs: Date | undefined;
+  readonly rate: EventRate;
 }
 
 export interface CreateIndexerStateArgs {
@@ -97,7 +99,7 @@ export async function createIndexerState(args: CreateIndexerStateArgs): Promise<
     settings: args.settings, source: args.source, reader: args.reader, sql, logger: args.logger, deployment, now: args.now ?? Date.now,
     gearByToken, watched, stockWatched: addresses.stock, cursor: BigInt(cursorRows[0]!.block), range: INITIAL_RANGE, successfulRanges: 0,
     catchupLimit: Math.max(1, Math.min(MAX_CATCHUP_CONCURRENCY, args.settings.catchupConcurrency)), catchup: { ranges: 0, parallelRanges: 0, backoffs: 0 },
-    skipped: 0, pendingSnapshot: true, lastSnapshotAt: 0, lastBlockTs: undefined,
+    skipped: 0, pendingSnapshot: true, lastSnapshotAt: 0, lastBlockTs: undefined, rate: new EventRate(),
   };
 }
 
@@ -172,11 +174,11 @@ function planRanges(state: IndexerState, from: bigint, confirmed: bigint): [bigi
 
 /** Writes the status row. Lag warns at 100 blocks and is an error at 1,000. */
 async function writeStatus(sql: Sql, state: IndexerState, head: bigint, indexed: bigint): Promise<void> {
-  const lag = head > indexed ? head - indexed : 0n;
+  const lag = lagOf(head, indexed);
   const error = lag >= LAG_ERROR ? `indexer lag ${lag} blocks` : null;
   if (lag >= LAG_WARN) state.logger.warn({ lag: lag.toString() }, "Indexer is behind the chain head");
   const meta = JSON.stringify({
-    lastHeadBlock: head.toString(), indexedBlock: indexed.toString(), lag: lag.toString(), skippedEvents: state.skipped,
+    lastHeadBlock: head.toString(), indexedBlock: indexed.toString(), lag: lag.toString(), eventsPerMinute: state.rate.perMinute(state.now()), skippedEvents: state.skipped,
     catchup: { ...state.catchup, range: state.range.toString(), limit: state.catchupLimit },
     chainTimestamp: state.lastBlockTs ? Math.floor(state.lastBlockTs.getTime() / 1000) : null,
   });
@@ -235,6 +237,7 @@ async function ingestRange(state: IndexerState, data: RangeData, head: bigint): 
     await writeStatus(tx as unknown as Sql, state, head, toBlock);
   });
   state.cursor = toBlock;
+  state.rate.record(count, state.now());
   return { events: count, kinds };
 }
 
