@@ -1,5 +1,11 @@
 # Changelog
 
+## Update 3: Clear closed and stale price errors
+
+2026-12-18 (UTC) - [commit e57038cef5](https://github.com/overdrivedeveloper/overdrive/commit/e57038cef5c5acc5b3cb60dcc85743bcc37781d5)
+
+Quote refusals on Overdrive now say why. When a buy is refused because a market is closed, the /v1/quote answer includes refusalDetail with kind MARKET_CLOSED and nextOpenUtc, the next open in UTC. When a price feed is stale, it includes kind STALE_FEED with the feed name and its age in seconds. The message field says the same in words. To check it, ask https://api.get-overdrive.com/v1/quote for a buy on a US stock gear on a Saturday and read refusalDetail.
+
 ## Update 2: Markets status route
 
 2026-12-18 (UTC) - [commit bb63964bd6](https://github.com/overdrivedeveloper/overdrive/commit/bb63964bd60dbba562e9127d37c23c42a5e562ff)
