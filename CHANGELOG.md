@@ -1,5 +1,11 @@
 # Changelog
 
+## Update 23: Gear maths explained with numbers
+
+2026-12-19 (UTC) - [commit b5322090d6](https://github.com/overdrivedeveloper/overdrive/commit/b5322090d697c08b33c2e6bc4b5c44bf3f95e2b7)
+
+Overdrive now has a guide that explains gear maths with worked numbers: guides/gear-maths.md in the public repo. One table shows how far a gear moves for a market move, and one shows the daily toll at different volatilities. Every number is checked on every build against the toll table script and the site calculator maths (.github/scripts/doc-numbers.test.sh). To check it, open the guide and redo any example by hand.
+
 ## Update 22: Site checks: links and page weight
 
 2026-12-19 (UTC) - [commit 5edd424d87](https://github.com/overdrivedeveloper/overdrive/commit/5edd424d875a4b61fd46ab641eb715e187249f10)
