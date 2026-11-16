@@ -1,5 +1,11 @@
 # Changelog
 
+## Update 8: Tested API quickstart
+
+2026-12-19 (UTC) - [commit eaf0db66ba](https://github.com/overdrivedeveloper/overdrive/commit/eaf0db66baf5e4e0b2cceb2e9233820f4c0bcf25)
+
+Overdrive now has an API quickstart, guides/api-quickstart.md in the public repo. It has four steps: check the API is up, see how fresh the data is, read the toll formula, and read the daily toll of each gear. Every curl example is run on every build against a mock API (.github/scripts/doc-run.sh), so the examples match the shape the API returns. To check it, open the guide and run any example against the API.
+
 ## Update 7: SDK read helpers
 
 2026-12-19 (UTC) - [commit 07137e94ed](https://github.com/overdrivedeveloper/overdrive/commit/07137e94ed3f8c1709541f171350de3eb2bf2506)
