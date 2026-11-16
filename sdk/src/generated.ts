@@ -384,6 +384,15 @@ export interface Operations {
           rule: string;
           minUsdgOutSuggested: string | null;
         } | null;
+        /** Why a buy is refused when the market is closed or the price feed is stale: MARKET_CLOSED carries the next open in UTC, STALE_FEED the feed and its age. */
+        refusalDetail: {
+          kind: "MARKET_CLOSED" | "STALE_FEED";
+          market: string;
+          /** ISO 8601 time. */
+          nextOpenUtc: string | null;
+          feed: string | null;
+          feedAgeSeconds: number | null;
+        } | null;
       };
       400: {
         error: "BAD_REQUEST" | "NOT_FOUND" | "RATE_LIMITED" | "STALE" | "PAUSED" | "CLOSED" | "CAP_REACHED" | "BELOW_MIN" | "RESERVE_FLOOR" | "UPSTREAM";

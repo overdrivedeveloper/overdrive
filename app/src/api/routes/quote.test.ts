@@ -168,3 +168,30 @@ test("a sell above the hook seed builds IODMinter.sell with the quoted minimum",
     expect((await post("/v1/intent/buy", { gear: "TSLA-SPORT", account: "0x00000000000000000000000000000000000a11ce", usdg: "5000000" })).status).toBe(200);
   } finally { await hs.close(); }
 });
+
+test("a closed market says MARKET_CLOSED with the next open in UTC; a stale feed says STALE_FEED with its name and age", async () => {
+  const sat = await harness("quote_errors", { now: new Date("2026-11-14T15:00:00Z") }); // a Saturday
+  if (!sat) return;
+  try {
+    await sat.seedIndexer();
+    await sat.seedGear("TSLA-SPORT", { sigmaBps: 5000, toll: 1n });
+    const g = [...sat.hook.gears.values()].find((x) => x.id.toLowerCase() === sat.deployment.gears.find((d) => d.symbol === "TSLA-SPORT")!.id.toLowerCase())!;
+    const ask = async () => (await (await sat.app.request("/v1/quote?gear=TSLA-SPORT&side=buy&usdg=5000000")).json()) as any;
+    g.session = 2; sat.hook.block += 1n;
+    const closed = await ask();
+    expect([closed.buyable, closed.code]).toEqual([false, "CLOSED"]); // the code every client already knows stays
+    expect(closed.refusalDetail).toEqual({ kind: "MARKET_CLOSED", market: "TSLA", nextOpenUtc: "2026-11-16T01:00:00.000Z", feed: null, feedAgeSeconds: null });
+    expect(closed.message).toBe("MARKET_CLOSED: TSLA is closed, so buys are not available. It reopens at 2026-11-16T01:00:00.000Z (UTC).");
+    g.session = 0; g.fresh = false; sat.hook.block += 1n;
+    await sat.raw`UPDATE prices SET ts = ${new Date("2026-11-14T14:00:00Z").toISOString()} WHERE underlying = 'TSLA'`; // 3600 seconds old
+    const stale = await ask();
+    expect(stale.code).toBe("STALE");
+    expect(stale.refusalDetail).toMatchObject({ kind: "STALE_FEED", market: "TSLA", feedAgeSeconds: 3600 });
+    expect(stale.refusalDetail.feed).toStartWith("TSLA price feed (0x");
+    expect(stale.message).toStartWith("STALE_FEED: the TSLA price feed (0x");
+    expect(stale.message).toContain("last price 3600 seconds old");
+    g.fresh = true; sat.hook.block += 1n;
+    const ok = await ask();
+    if (ok.buyable) expect(ok.refusalDetail).toBeNull();
+  } finally { await sat.close(); }
+});

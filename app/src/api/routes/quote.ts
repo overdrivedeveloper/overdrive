@@ -1,6 +1,7 @@
 import type { OpenAPIHono } from "@hono/zod-openapi";
 import { createQuoteService, type QuoteOutcome, type QuoteService } from "../quote/quoter";
 import { breakevenDays, tollBpsText, type RawQuote } from "../quote/model";
+import { marketClock } from "../market-hours";
 import { resolveGear } from "../resolve";
 import { defineRoute } from "../route-kit";
 import { AddressSchema, Hex32, Iso, MetaFields, bad, notFound, z } from "../schemas";
@@ -13,6 +14,17 @@ const RawQuoteSchema = z.object({
   amountIn: z.string(), amountOut: z.string(), valuePerTokenWad: z.string().nullable(), pricePerTokenWad: z.string().nullable(), spreadBps: z.number().nullable(),
   protocolFeeUsdg: z.string().nullable(), tollPerDayWad: z.string().nullable(), session: z.number().nullable(), queued: z.boolean(),
 });
+const RefusalDetail = z.object({
+  kind: z.enum(["MARKET_CLOSED", "STALE_FEED"]),
+  market: z.string(),
+  /** MARKET_CLOSED: when the market reopens, UTC; null when the calendar cannot say. */
+  nextOpenUtc: Iso.nullable(),
+  /** STALE_FEED: the price feed and how old its last price is. */
+  feed: z.string().nullable(),
+  feedAgeSeconds: z.number().int().nullable(),
+});
+export type RefusalDetailBody = z.infer<typeof RefusalDetail>;
+
 export const QuoteSchema = z.object({
   ...MetaFields,
   gear: z.string(), gearId: Hex32, side: z.enum(["buy", "sell"]), source: z.enum(["v4_quoter", "minter"]).openapi({ description: "v4_quoter: executes through the hook. minter: a sell executes on the direct IODMinter.sell path (the hook route is short of tokens)." }), blockNumber: z.string(), quoteId: z.string(), expiresAt: Iso,
@@ -23,6 +35,7 @@ export const QuoteSchema = z.object({
   valuePerToken: z.string().nullable(), spreadBps: z.number().nullable(), tollPerDayBps: z.string().nullable(), holdersReceive: z.boolean(), breakevenDays: z.number().nullable(),
   minOutSuggested: z.string().nullable(), minterQuote: RawQuoteSchema.nullable(), parity: z.array(z.string()),
   queue: z.object({ rule: z.string(), minUsdgOutSuggested: z.string().nullable() }).nullable(),
+  refusalDetail: RefusalDetail.nullable().openapi({ description: "Why a buy is refused when the market is closed or the price feed is stale: MARKET_CLOSED carries the next open in UTC, STALE_FEED the feed and its age." }),
 }).openapi("Quote");
 
 const QuoteQuery = z.object({
@@ -43,7 +56,36 @@ const MESSAGES: Record<string, string> = {
   UPSTREAM: "This quote cannot be confirmed right now.", QUEUED: "A sell now is queued and paid at the next fresh price.",
 };
 
-export function quoteDocument(deps: Pick<ApiDependencies, "deployment">, ref: { id: string; symbol: string }, o: QuoteOutcome) {
+/** The plain-words reason behind a CLOSED or STALE refusal: when the market reopens, or which feed is stale and for how long. */
+export async function refusalDetailOf(deps: Pick<ApiDependencies, "deployment" | "sql" | "now">, ref: { id: string }, o: Pick<QuoteOutcome, "refusal">): Promise<RefusalDetailBody | null> {
+  const code = o.refusal?.code;
+  if (code !== "CLOSED" && code !== "STALE") return null;
+  const gear = deps.deployment.gears.find((g) => g.id.toLowerCase() === ref.id.toLowerCase());
+  const markets = [gear?.marketA, gear?.marketB].filter((x): x is string => !!x).map((symbol) => deps.deployment.markets.find((m) => m.symbol === symbol)).filter((m): m is NonNullable<typeof m> => !!m);
+  const now = nowOf(deps);
+  if (code === "CLOSED") {
+    const shut = markets.map((m) => ({ m, clock: marketClock(m, now) })).filter((x) => !x.clock.open);
+    // a pair reopens when its last closed leg does
+    const last = shut.sort((a, b) => (b.clock.nextOpenUtc ?? "").localeCompare(a.clock.nextOpenUtc ?? ""))[0];
+    return { kind: "MARKET_CLOSED", market: (last?.m ?? markets[0])?.symbol ?? "", nextOpenUtc: last?.clock.nextOpenUtc ?? null, feed: null, feedAgeSeconds: null };
+  }
+  let worst: { symbol: string; feed: string; age: number } | undefined;
+  for (const m of markets) {
+    const [row] = await deps.sql<{ ts: Date }[]>`SELECT ts FROM prices WHERE underlying = ${m.symbol} ORDER BY ts DESC LIMIT 1`;
+    const age = row ? Math.max(0, Math.floor((now.getTime() - row.ts.getTime()) / 1000)) : null;
+    if (age !== null && (!worst || age > worst.age)) worst = { symbol: m.symbol, feed: `${m.symbol} price feed (${m.feed})`, age };
+  }
+  return { kind: "STALE_FEED", market: worst?.symbol ?? markets[0]?.symbol ?? "", nextOpenUtc: null, feed: worst?.feed ?? null, feedAgeSeconds: worst?.age ?? null };
+}
+
+function messageOf(code: string | undefined, detail: RefusalDetailBody | null): string | null {
+  if (!code) return null;
+  if (detail?.kind === "MARKET_CLOSED") return `MARKET_CLOSED: ${detail.market} is closed, so buys are not available.${detail.nextOpenUtc ? ` It reopens at ${detail.nextOpenUtc} (UTC).` : ""}`;
+  if (detail?.kind === "STALE_FEED") return `STALE_FEED: the ${detail.feed ?? "price feed"} is stale${detail.feedAgeSeconds === null ? "" : `, last price ${detail.feedAgeSeconds} seconds old`}, so buys are not available.`;
+  return MESSAGES[code] ?? null;
+}
+
+export function quoteDocument(deps: Pick<ApiDependencies, "deployment">, ref: { id: string; symbol: string }, o: QuoteOutcome, detail: RefusalDetailBody | null = null) {
   const q = o.v4 ?? (o.source === "minter" ? o.minter : null);
   const m = o.minter;
   const toll = m?.tollPerDayWad ?? null;
@@ -53,7 +95,7 @@ export function quoteDocument(deps: Pick<ApiDependencies, "deployment">, ref: { 
   return {
     asOfBlock: o.blockNumber.toString(), asOf: new Date(o.asOfMs).toISOString(), stale: false, decimals: { usdg: 6 as const, token: 18 as const, value: 18 as const },
     gear: ref.symbol, gearId: ref.id, side: o.side, source: o.source ?? ("v4_quoter" as const), blockNumber: o.blockNumber.toString(), quoteId: o.quoteId, expiresAt: new Date(o.asOfMs + QUOTE_TTL_MS).toISOString(),
-    buyable: o.buyable, reason: o.refusal?.reason ?? null, code: o.refusal?.code ?? null, message: o.refusal ? MESSAGES[o.refusal.code] ?? null : null,
+    buyable: o.buyable, reason: o.refusal?.reason ?? null, code: o.refusal?.code ?? null, message: messageOf(o.refusal?.code, detail), refusalDetail: detail,
     sellMode: o.sellMode, priceRule: closedSell ? "The market is closed: a sell pays the lower of the last value and the reference value." : o.sellMode === "queued" ? "Paid at the next fresh price, never below your minimum." : null,
     amountIn: priced ? q.amountIn.toString() : null, amountOut: priced ? q.amountOut.toString() : o.sellMode === "queued" && m ? m.amountOut.toString() : null,
     tokensOut: priced && o.side === "buy" ? q.amountOut.toString() : null, usdgOut: priced && o.side === "sell" ? q.amountOut.toString() : null,
@@ -80,6 +122,6 @@ export function registerQuoteRoutes(app: OpenAPIHono, deps: ApiDependencies, ser
     if (amount <= 0n || amount >= MAX_AMOUNT) return bad(context, "The amount is out of range.");
     const outcome = await service.quote({ gear: ref.id, side, exactIn: amount, account: query.account });
     context.header("Cache-Control", "no-store");
-    return quoteDocument(deps, ref, outcome);
+    return quoteDocument(deps, ref, outcome, await refusalDetailOf(deps, ref, outcome));
   });
 }
