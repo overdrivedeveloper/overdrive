@@ -1,5 +1,11 @@
 # Changelog
 
+## Update 6: Cache headers and a clear 429
+
+2026-12-19 (UTC) - [commit becc265334](https://github.com/overdrivedeveloper/overdrive/commit/becc2653343d28ab40807caef3d8b7a01580f8b7)
+
+Overdrive API reads now name their cache time. Prices and state routes are cached for 5 seconds and static lists for 60 seconds, and a test checks that every public read route has a cache time (the live quote is never cached). If a client sends more than 300 requests in a minute (the default limit), it gets a 429 with a Retry-After header, and the error body now says how many seconds to wait in retryAfterSeconds. To check it, call a price route with curl -i and read the cache-control header.
+
 ## Update 5: Governor read routes: exit reserve and exposure
 
 2026-12-19 (UTC) - [commit d2064f3ce3](https://github.com/overdrivedeveloper/overdrive/commit/d2064f3ce3da8eb8335d8af15461843ef11aa926)
