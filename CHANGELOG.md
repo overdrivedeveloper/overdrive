@@ -1,5 +1,11 @@
 # Changelog
 
+## Update 12: MCP read tools
+
+2026-12-19 (UTC) - [commit 2bac04bbe9](https://github.com/overdrivedeveloper/overdrive/commit/2bac04bbe9e7868bd2131a0781c2d2292560b51c)
+
+The Overdrive MCP server now has three read tools: od_list_gears, od_market_status and od_gear_info. od_list_gears lists the gears with their daily toll and whether buys are open. od_market_status returns the same data as the markets status route. od_gear_info returns one gear with the toll formula and a plain line that a gear can fall toward zero. None of them sends anything. To check it, connect an MCP client and call each tool.
+
 ## Update 18: Market strip and closed-market note
 
 2026-12-19 (UTC) - [commit 961f8d2009](https://github.com/overdrivedeveloper/overdrive/commit/961f8d20092e2d91a288af1e9054d274b9df3456)
