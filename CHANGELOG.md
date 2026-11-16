@@ -1,5 +1,11 @@
 # Changelog
 
+## Update 9: SDK offline math helpers
+
+2026-12-19 (UTC) - [commit 9d8e248e4b](https://github.com/overdrivedeveloper/overdrive/commit/9d8e248e4be33453f4934bd989a3c605d1be04d0)
+
+The Overdrive SDK can now work out the daily toll and a price move with no network call. dailyToll with power 2 and volatility 0.6 gives 0.00099 a day, about 0.099 percent. Before toll and costs, valueMove for a 10 percent rise gives +21 percent on Sport and about +15.4 percent on Cruise. The helpers throw on a fall of 100 percent or more. To check it, run the helpers offline and use a calculator.
+
 ## Update 8: Tested API quickstart
 
 2026-12-19 (UTC) - [commit eaf0db66ba](https://github.com/overdrivedeveloper/overdrive/commit/eaf0db66baf5e4e0b2cceb2e9233820f4c0bcf25)
