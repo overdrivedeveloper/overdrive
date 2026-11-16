@@ -1,5 +1,11 @@
 # Changelog
 
+## Update 14: Runbook for each alert
+
+2026-12-19 (UTC) - [commit 6b3ef55202](https://github.com/overdrivedeveloper/overdrive/commit/6b3ef55202c5367cda121bef722e77f5791f28f7)
+
+Overdrive now has an alert runbook, guides/runbooks/alerts.md in the public repo, with a step list for each of the 30 alerts in guides/alert-glossary.md. The steps read from the API and the chain and none of them sends funds. A script, .github/scripts/check-alerts.sh, fails if an alert has no matching heading. To check it, compare the runbook headings with the alerts in the glossary.
+
 ## Update 11: SDK typed errors and polite retry
 
 2026-12-19 (UTC) - [commit 541e22463d](https://github.com/overdrivedeveloper/overdrive/commit/541e22463df259b8c7c61cf121e1eec6dc4cb9db)
