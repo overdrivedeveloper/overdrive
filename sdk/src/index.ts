@@ -1,4 +1,5 @@
 export { Overdrive, OverdriveApiError, OverdriveIntentMismatch } from "./client.js";
+export { OverdriveBadRequestError, OverdriveNotFoundError, OverdriveRateLimitedError, OverdriveStaleError, OverdrivePausedError, OverdriveClosedError, OverdriveCapReachedError, OverdriveBelowMinError, OverdriveReserveFloorError, OverdriveUpstreamError, apiErrorFor } from "./errors.js";
 export type { ActionIntentKind, ClientOptions, GearsQuery, IntentBody, IntentKind, IntentResponse, QuoteQuery, QuoteResponse, RateLimitInfo, Range } from "./client.js";
 export type { Operations, OperationKey } from "./generated.js";
 export { OPERATION_KEYS } from "./generated.js";

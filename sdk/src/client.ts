@@ -1,25 +1,9 @@
 import type { Operations } from "./generated.js";
-import { OverdriveIntentMismatch } from "./errors.js";
+import { OverdriveApiError, OverdriveIntentMismatch, apiErrorFor } from "./errors.js";
 import { verifyIntent } from "./helpers.js";
-export { OverdriveIntentMismatch };
+export { OverdriveApiError, OverdriveIntentMismatch };
 
 type Response200<K extends keyof Operations> = Operations[K]["responses"] extends { 200: infer R } ? R : never;
-
-/** Every non-2xx answer becomes one of these; `code` is the API's own error code (for example `RATE_LIMITED`, `CLOSED`). */
-export class OverdriveApiError extends Error {
-  constructor(
-    readonly status: number,
-    readonly code: string,
-    /** Why a quote or buy is blocked, when the API says so. */
-    readonly reason?: string,
-    message?: string,
-    /** Seconds to wait, from `Retry-After`, on a 429 or 503. */
-    readonly retryAfterSeconds?: number,
-  ) {
-    super(message ?? code);
-    this.name = "OverdriveApiError";
-  }
-}
 
 /** The request allowance the API reported on the latest response (IETF draft RateLimit headers). */
 export interface RateLimitInfo { readonly limit: number; readonly remaining: number; readonly resetSeconds: number }
@@ -35,6 +19,8 @@ export interface ClientOptions {
   /** Wait and retry when the API answers 429. Default 2 tries after the first, never waiting longer than `maxRetryWaitSeconds` (default 10). */
   readonly retries?: number;
   readonly maxRetryWaitSeconds?: number;
+  /** Also retry 5xx answers (and only those, never a 4xx) with a short growing pause: base x 2^try, in ms. Default 250. */
+  readonly retryBaseMs?: number;
   /** Keep ETags and answer repeat reads from memory when the API says 304. Default true. */
   readonly revalidate?: boolean;
   /**
@@ -184,6 +170,11 @@ export class Overdrive {
         const wait = Number(response.headers.get("retry-after") ?? 1);
         if (Number.isFinite(wait) && wait <= (this.options.maxRetryWaitSeconds ?? 10)) { await sleep(Math.max(0, wait) * 1000); continue; }
       }
+      if (response.status >= 500 && response.status !== 501 && attempt < retries) {
+        const retryAfter = Number(response.headers.get("retry-after"));
+        const wait = Number.isFinite(retryAfter) && retryAfter > 0 ? retryAfter * 1000 : (this.options.retryBaseMs ?? 250) * 2 ** attempt;
+        if (wait <= (this.options.maxRetryWaitSeconds ?? 10) * 1000) { await sleep(wait); continue; }
+      }
       throw await this.failure(response);
     }
   }
@@ -192,7 +183,7 @@ export class Overdrive {
     let record: Record<string, unknown> = {};
     try { record = (await response.json()) as Record<string, unknown>; } catch { /* not JSON */ }
     const retry = Number(response.headers.get("retry-after"));
-    return new OverdriveApiError(
+    return apiErrorFor(
       response.status, typeof record.error === "string" ? record.error : "UPSTREAM", typeof record.reason === "string" ? record.reason : undefined,
       typeof record.message === "string" ? record.message : `The API answered ${response.status}.`, Number.isFinite(retry) && retry > 0 ? retry : undefined,
     );

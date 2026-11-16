@@ -129,7 +129,7 @@ describe("SDK client", () => {
     expect(e2).toMatchObject({ status: 409, code: "CLOSED", reason: "CLOSED" });
     const stale = fake(() => json({ stale: true, gears: [] }));
     expect(((await stale.client.gears()) as { stale: boolean }).stale).toBe(true);
-    expect(((await fake(() => new Response("<html>", { status: 502 })).client.gears().catch((x) => x)) as OverdriveApiError).code).toBe("UPSTREAM");
+    expect(((await fake(() => new Response("<html>", { status: 502 }), { checkIntents: false, retryBaseMs: 0 }).client.gears().catch((x) => x)) as OverdriveApiError).code).toBe("UPSTREAM");
   });
 
   test("an intent aimed at a contract that is not Overdrive's is refused before signing", async () => {
