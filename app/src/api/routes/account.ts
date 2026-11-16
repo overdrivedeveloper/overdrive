@@ -5,6 +5,7 @@ import { listGears } from "../../db/queries/gears";
 import { readActivePauses, readFreshness } from "../../db/queries/status";
 import { WAD, wadToUsdg } from "../../lib/fixed";
 import { buildGearView } from "../gear-view";
+import { CACHE } from "../http-cache";
 import { defineRoute } from "../route-kit";
 import { AddressSchema, Iso, MetaFields, metaOf, z } from "../schemas";
 import { nowOf, type ApiDependencies } from "../types";
@@ -18,7 +19,7 @@ const AccountSchema = z.object({
 }).openapi("Account");
 
 export function registerAccountRoutes(app: OpenAPIHono, deps: ApiDependencies): void {
-  defineRoute(app, { method: "get", path: "/v1/account/{address}", summary: "Balances per gear with value, cost basis from trades, toll paid and queued sells", tag: "accounts", params: z.object({ address: AddressSchema }), response: AccountSchema, cache: "public, max-age=5", errors: [400] }, async (_c, { params }) => {
+  defineRoute(app, { method: "get", path: "/v1/account/{address}", summary: "Balances per gear with value, cost basis from trades, toll paid and queued sells", tag: "accounts", params: z.object({ address: AddressSchema }), response: AccountSchema, cache: CACHE.price, errors: [400] }, async (_c, { params }) => {
     const account = (params.address as string).toLowerCase();
     const now = nowOf(deps);
     const [held, queued, gears, pauses, fresh] = await Promise.all([holdings(deps.sql, account), queuedForAccount(deps.sql, account), listGears(deps.sql), readActivePauses(deps.sql), readFreshness(deps.sql, now)]);

@@ -5,7 +5,7 @@ import type { z } from "zod";
 import { ErrorBody } from "./schemas";
 
 export type Auth = "public" | "public_rate_limited";
-export interface RouteEntry { method: "GET" | "POST"; path: string; auth: Auth; tag: string }
+export interface RouteEntry { method: "GET" | "POST"; path: string; auth: Auth; tag: string; cache?: string }
 /** The route table: filled as routes register; route-table.test.ts compares it with the app's real routes. */
 export const ROUTE_TABLE: RouteEntry[] = [];
 
@@ -36,7 +36,7 @@ export function defineRoute(app: OpenAPIHono, spec: RouteSpec, handler: (context
       ...Object.fromEntries((spec.errors ?? [400]).map((status) => [status, { description: "Error", content: { "application/json": { schema: ErrorBody } } }])),
     },
   });
-  if (!ROUTE_TABLE.some((r) => r.method === spec.method.toUpperCase() && r.path === spec.path)) ROUTE_TABLE.push({ method: spec.method.toUpperCase() as "GET" | "POST", path: spec.path, auth: spec.auth ?? "public", tag: spec.tag });
+  if (!ROUTE_TABLE.some((r) => r.method === spec.method.toUpperCase() && r.path === spec.path)) ROUTE_TABLE.push({ method: spec.method.toUpperCase() as "GET" | "POST", path: spec.path, auth: spec.auth ?? "public", tag: spec.tag, ...(spec.cache ? { cache: spec.cache } : {}) });
   (app as any).openapi(route, async (context: Context) => {
     const valid = (context.req as any).valid.bind(context.req);
     const input = { params: spec.params ? valid("param") : {}, query: spec.query ? valid("query") : {}, body: spec.body ? valid("json") : undefined };

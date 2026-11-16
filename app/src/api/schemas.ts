@@ -11,7 +11,7 @@ export const Iso = z.string().openapi({ description: "ISO 8601 time." });
 
 export const Decimals = z.object({ usdg: z.literal(6), token: z.literal(18), value: z.literal(18) }).openapi({ description: "Decimals of raw amounts: USDG 6, gear tokens 18, WAD values 18." });
 export const MetaFields = { asOfBlock: z.string(), asOf: Iso, stale: z.boolean(), decimals: Decimals };
-export const ErrorBody = z.object({ error: z.enum(ERROR_CODES), message: z.string(), reason: z.string().optional() }).openapi("Error");
+export const ErrorBody = z.object({ error: z.enum(ERROR_CODES), message: z.string(), reason: z.string().optional(), /** On a 429: seconds to wait, the same number as the Retry-After header. */ retryAfterSeconds: z.number().int().positive().optional() }).openapi("Error");
 
 export function metaOf(f: Pick<Freshness, "asOfBlock" | "asOf" | "stale">, overrides: { asOfBlock?: string; asOf?: string; stale?: boolean } = {}) {
   return { asOfBlock: overrides.asOfBlock ?? f.asOfBlock, asOf: overrides.asOf ?? f.asOf, stale: overrides.stale ?? f.stale, decimals: { usdg: 6 as const, token: 18 as const, value: 18 as const } };

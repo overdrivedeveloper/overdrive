@@ -1,4 +1,5 @@
 import type { OpenAPIHono } from "@hono/zod-openapi";
+import { CACHE } from "../http-cache";
 import { defineRoute } from "../route-kit";
 import { AddressSchema, Hex32, z } from "../schemas";
 import type { ApiDependencies } from "../types";
@@ -14,7 +15,7 @@ const Config = z.object({
 
 /** Every address comes from the deployment file, the one source (R12). */
 export function registerConfigRoutes(app: OpenAPIHono, deps: ApiDependencies): void {
-  defineRoute(app, { method: "get", path: "/v1/config", summary: "Addresses and gears from the deployment file", tag: "system", response: Config, cache: "public, max-age=60", errors: [] }, async () => {
+  defineRoute(app, { method: "get", path: "/v1/config", summary: "Addresses and gears from the deployment file", tag: "system", response: Config, cache: CACHE.list, errors: [] }, async () => {
     const d = deps.deployment;
     return {
       chainId: d.chainId, network: d.network, commit: d.commit, startBlock: d.startBlock, admin: d.admin, external: d.external, contracts: d.contracts,

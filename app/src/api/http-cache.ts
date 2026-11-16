@@ -1,6 +1,9 @@
 import { createHash } from "node:crypto";
 import type { MiddlewareHandler } from "hono";
 
+/** The two cache classes the API documents: live prices and state for 5 seconds, static lists for 60. Routes name a class, not a number. */
+export const CACHE = { price: "public, max-age=5", list: "public, max-age=60" } as const;
+
 /** Cache policy for read routes that do not set their own header. */
 const DEFAULT_CACHE: ReadonlyArray<readonly [string, string]> = [
   ["/health", "public, max-age=2"],

@@ -4,6 +4,7 @@ import { listGears } from "../../db/queries/gears";
 import { readActivePauses, readFreshness } from "../../db/queries/status";
 import { buildGearView, type GearView } from "../gear-view";
 import { RESERVE_CACHE_MS } from "./governor";
+import { CACHE } from "../http-cache";
 import { defineRoute } from "../route-kit";
 import { Iso, MetaFields, metaOf, z } from "../schemas";
 import { nowOf, type ApiDependencies } from "../types";
@@ -27,7 +28,7 @@ export const ruleWords = (sellMode: "instant" | "instant_min"): string =>
   sellMode === "instant" ? "The market is open: a sell pays the current value less the spread." : "The market is closed: a sell pays the lower of the last value and the reference value when the reference is a fresh Pyth price, and otherwise waits in the queue for the next live price.";
 
 export function registerExitRoutes(app: OpenAPIHono, deps: ApiDependencies): void {
-  defineRoute(app, { method: "get", path: "/v1/exit", summary: "Exit reserve, floor, coverage and queue", tag: "governor", response: ExitSchema, cache: "public, max-age=5", errors: [502] }, async () => {
+  defineRoute(app, { method: "get", path: "/v1/exit", summary: "Exit reserve, floor, coverage and queue", tag: "governor", response: ExitSchema, cache: CACHE.price, errors: [502] }, async () => {
     const now = nowOf(deps);
     const [fresh, log, queue, pauses, rows] = await Promise.all([readFreshness(deps.sql, now), latestReserve(deps.sql), queueStats(deps.sql), readActivePauses(deps.sql), listGears(deps.sql)]);
     const [balance, floor] = await Promise.all([

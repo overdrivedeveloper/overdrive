@@ -157,7 +157,7 @@ export function rateLimit(options: RateLimitOptions): MiddlewareHandler {
       // The website compat routes answer only with the 14 service codes (24b R5).
       const response = context.req.path.startsWith("/v1/compat/")
         ? context.json({ code: "SERVICE_UNAVAILABLE", message: "Too many requests.", retryable: true, retryAfterMs: retryAfter * 1000 }, 429)
-        : context.json({ error: "RATE_LIMITED", message: "Too many requests." }, 429);
+        : context.json({ error: "RATE_LIMITED", message: `Too many requests. Try again in ${retryAfter} second${retryAfter === 1 ? "" : "s"}.`, retryAfterSeconds: retryAfter }, 429);
       response.headers.set("RateLimit-Limit", String(tightest!.limit));
       response.headers.set("RateLimit-Remaining", "0");
       response.headers.set("RateLimit-Reset", String(retryAfter));

@@ -2,6 +2,7 @@ import type { OpenAPIHono } from "@hono/zod-openapi";
 import { latestReserve } from "../../db/queries/exit";
 import { latestLedger } from "../../db/queries/governor";
 import { readFreshness } from "../../db/queries/status";
+import { CACHE } from "../http-cache";
 import { defineRoute } from "../route-kit";
 import { Iso, MetaFields, metaOf, z } from "../schemas";
 import { nowOf, type ApiDependencies } from "../types";
@@ -28,7 +29,7 @@ const Exposure = z.object({
 
 /** The Governor's exit reserve level and exposure by name, from the indexed ledger. Postgres only, no chain read. */
 export function registerGovernorReadRoutes(app: OpenAPIHono, deps: ApiDependencies): void {
-  defineRoute(app, { method: "get", path: "/v1/governor/exit-reserve", summary: "Exit reserve level against its floor", description: "The latest indexed reserve and floor, and their ratio.", tag: "governor", response: ExitReserve, cache: "public, max-age=5", errors: [] }, async () => {
+  defineRoute(app, { method: "get", path: "/v1/governor/exit-reserve", summary: "Exit reserve level against its floor", description: "The latest indexed reserve and floor, and their ratio.", tag: "governor", response: ExitReserve, cache: CACHE.price, errors: [] }, async () => {
     const [fresh, log] = await Promise.all([readFreshness(deps.sql, nowOf(deps)), latestReserve(deps.sql)]);
     const reserve = log ? BigInt(log.balance) : 0n;
     const floor = log ? BigInt(log.floor) : 0n;
@@ -37,7 +38,7 @@ export function registerGovernorReadRoutes(app: OpenAPIHono, deps: ApiDependenci
       aboveFloor: log ? reserve > floor : false, ringFenced: log?.ringFenced ?? true, readAt: log?.ts.toISOString() ?? null, readAtBlock: log?.block ?? null,
     };
   });
-  defineRoute(app, { method: "get", path: "/v1/governor/exposure", summary: "The Governor's exposure by name", description: "The latest ledger row for each underlying: delta, gamma, hedge delta and what is left unhedged (delta minus hedge delta), in raw USDG.", tag: "governor", response: Exposure, cache: "public, max-age=5", errors: [] }, async () => {
+  defineRoute(app, { method: "get", path: "/v1/governor/exposure", summary: "The Governor's exposure by name", description: "The latest ledger row for each underlying: delta, gamma, hedge delta and what is left unhedged (delta minus hedge delta), in raw USDG.", tag: "governor", response: Exposure, cache: CACHE.price, errors: [] }, async () => {
     const [fresh, ledger] = await Promise.all([readFreshness(deps.sql, nowOf(deps)), latestLedger(deps.sql)]);
     return {
       ...metaOf(fresh),

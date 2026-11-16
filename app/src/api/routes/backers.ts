@@ -3,6 +3,7 @@ import { vaultById, vaultsOf, type VaultRow } from "../../db/queries/backers";
 import { listGears } from "../../db/queries/gears";
 import { readFreshness } from "../../db/queries/status";
 import { WAD } from "../../lib/fixed";
+import { CACHE } from "../http-cache";
 import { defineRoute } from "../route-kit";
 import { AddressSchema, MetaFields, metaOf, notFound, z } from "../schemas";
 import { nowOf, type ApiDependencies } from "../types";
@@ -55,12 +56,12 @@ export function registerBackerRoutes(app: OpenAPIHono, deps: ApiDependencies): v
     const gears = await listGears(deps.sql);
     return new Map(gears.map((g) => [g.id.toLowerCase(), { price: g.priceWad ? BigInt(g.priceWad) : 0n, power: Number(g.power), underlyingMarket: underlyingMarketOf(deps, g) }]));
   }
-  defineRoute(app, { method: "get", path: "/v1/backers/{address}", summary: "A backer's vaults with health against maintenance", tag: "accounts", params: z.object({ address: AddressSchema }), response: Backer, cache: "public, max-age=5", errors: [400, 502] }, async (_c, { params }) => {
+  defineRoute(app, { method: "get", path: "/v1/backers/{address}", summary: "A backer's vaults with health against maintenance", tag: "accounts", params: z.object({ address: AddressSchema }), response: Backer, cache: CACHE.price, errors: [400, 502] }, async (_c, { params }) => {
     const now = nowOf(deps);
     const [rows, fresh, prices] = await Promise.all([vaultsOf(deps.sql, params.address), readFreshness(deps.sql, now), priceMap()]);
     return { ...metaOf(fresh), vaults: await Promise.all(rows.map((r) => view(r, prices))) };
   });
-  defineRoute(app, { method: "get", path: "/v1/vaults/{id}", summary: "One vault", tag: "accounts", params: z.object({ id: z.string().regex(/^\d{1,30}$/) }), response: VaultOne, cache: "public, max-age=5", errors: [400, 404, 502] }, async (context, { params }) => {
+  defineRoute(app, { method: "get", path: "/v1/vaults/{id}", summary: "One vault", tag: "accounts", params: z.object({ id: z.string().regex(/^\d{1,30}$/) }), response: VaultOne, cache: CACHE.price, errors: [400, 404, 502] }, async (context, { params }) => {
     const now = nowOf(deps);
     const [row, fresh, prices] = await Promise.all([vaultById(deps.sql, params.id), readFreshness(deps.sql, now), priceMap()]);
     if (!row) return notFound(context, "Unknown vault.");

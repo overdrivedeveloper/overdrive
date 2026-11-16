@@ -1,6 +1,7 @@
 import type { OpenAPIHono } from "@hono/zod-openapi";
 import { readActivePauses, readFreshness } from "../../db/queries/status";
 import { marketClock } from "../market-hours";
+import { CACHE } from "../http-cache";
 import { defineRoute } from "../route-kit";
 import { Iso, MetaFields, metaOf, z } from "../schemas";
 import { nowOf, type ApiDependencies } from "../types";
@@ -20,7 +21,7 @@ const MarketsStatus = z.object({
 }).openapi("MarketsStatus");
 
 export function registerMarketsStatusRoutes(app: OpenAPIHono, deps: ApiDependencies): void {
-  defineRoute(app, { method: "get", path: "/v1/markets/status", summary: "Which markets are open, closed or paused", description: "US stocks follow the 24/5 session calendar; crypto markets are always open. A pause (global or on that market) shows as paused.", tag: "system", response: MarketsStatus, cache: "public, max-age=5", errors: [] }, async () => {
+  defineRoute(app, { method: "get", path: "/v1/markets/status", summary: "Which markets are open, closed or paused", description: "US stocks follow the 24/5 session calendar; crypto markets are always open. A pause (global or on that market) shows as paused.", tag: "system", response: MarketsStatus, cache: CACHE.price, errors: [] }, async () => {
     const now = nowOf(deps);
     const [pauses, fresh] = await Promise.all([readActivePauses(deps.sql), readFreshness(deps.sql, now)]);
     return {

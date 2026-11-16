@@ -5,6 +5,7 @@ import { listGears } from "../../db/queries/gears";
 import { readActivePauses, readFreshness } from "../../db/queries/status";
 import { wadToUsdg } from "../../lib/fixed";
 import { buildGearView } from "../gear-view";
+import { CACHE } from "../http-cache";
 import { defineRoute } from "../route-kit";
 import { Iso, MetaFields, metaOf, z } from "../schemas";
 import { nowOf, type ApiDependencies } from "../types";
@@ -36,7 +37,7 @@ const GovernorSchema = z.object({
 export const withinOneUnit = (a: bigint, b: bigint): boolean => (a > b ? a - b : b - a) <= 1n;
 
 export function registerGovernorRoutes(app: OpenAPIHono, deps: ApiDependencies): void {
-  defineRoute(app, { method: "get", path: "/v1/governor", summary: "The Governor: equity, exposure per underlying, hedge residual, exit reserve, stress", tag: "governor", response: GovernorSchema, cache: "public, max-age=5", errors: [502] }, async () => {
+  defineRoute(app, { method: "get", path: "/v1/governor", summary: "The Governor: equity, exposure per underlying, hedge residual, exit reserve, stress", tag: "governor", response: GovernorSchema, cache: CACHE.price, errors: [502] }, async () => {
     const now = nowOf(deps);
     const gov = deps.chain.governor;
     const cached = <T>(key: string, ttl: number, load: () => Promise<T>) => deps.cache.getOrLoad(`gov:${key}`, ttl, load);

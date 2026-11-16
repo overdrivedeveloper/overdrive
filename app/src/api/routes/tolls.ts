@@ -3,6 +3,7 @@ import { listGears } from "../../db/queries/gears";
 import { readActivePauses, readFreshness } from "../../db/queries/status";
 import { buildGearView } from "../gear-view";
 import { FORMULA_MD, formulaConstants } from "../formula";
+import { CACHE } from "../http-cache";
 import { defineRoute } from "../route-kit";
 import { MetaFields, metaOf, z } from "../schemas";
 import { nowOf, type ApiDependencies } from "../types";
@@ -16,7 +17,7 @@ const Tolls = z.object({ ...MetaFields, tolls: z.array(TollRow) }).openapi("Toll
 const Formula = z.object({ formula: z.string(), constants: z.record(z.string(), z.string()), document: z.string() }).openapi("TollFormula");
 
 export function registerTollRoutes(app: OpenAPIHono, deps: ApiDependencies): void {
-  defineRoute(app, { method: "get", path: "/v1/tolls", summary: "The daily toll of every gear, now", tag: "gears", response: Tolls, cache: "public, max-age=5", errors: [] }, async () => {
+  defineRoute(app, { method: "get", path: "/v1/tolls", summary: "The daily toll of every gear, now", tag: "gears", response: Tolls, cache: CACHE.price, errors: [] }, async () => {
     const now = nowOf(deps);
     const [rows, pauses, fresh] = await Promise.all([listGears(deps.sql), readActivePauses(deps.sql), readFreshness(deps.sql, now)]);
     const tolls = rows.map((r) => buildGearView(r, deps.deployment, pauses, now)).map((g) => ({

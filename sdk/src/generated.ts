@@ -243,11 +243,13 @@ export interface Operations {
         error: "BAD_REQUEST" | "NOT_FOUND" | "RATE_LIMITED" | "STALE" | "PAUSED" | "CLOSED" | "CAP_REACHED" | "BELOW_MIN" | "RESERVE_FLOOR" | "UPSTREAM";
         message: string;
         reason?: string;
+        retryAfterSeconds?: number;
       };
       404: {
         error: "BAD_REQUEST" | "NOT_FOUND" | "RATE_LIMITED" | "STALE" | "PAUSED" | "CLOSED" | "CAP_REACHED" | "BELOW_MIN" | "RESERVE_FLOOR" | "UPSTREAM";
         message: string;
         reason?: string;
+        retryAfterSeconds?: number;
       };
     };
   };
@@ -281,11 +283,13 @@ export interface Operations {
         error: "BAD_REQUEST" | "NOT_FOUND" | "RATE_LIMITED" | "STALE" | "PAUSED" | "CLOSED" | "CAP_REACHED" | "BELOW_MIN" | "RESERVE_FLOOR" | "UPSTREAM";
         message: string;
         reason?: string;
+        retryAfterSeconds?: number;
       };
       404: {
         error: "BAD_REQUEST" | "NOT_FOUND" | "RATE_LIMITED" | "STALE" | "PAUSED" | "CLOSED" | "CAP_REACHED" | "BELOW_MIN" | "RESERVE_FLOOR" | "UPSTREAM";
         message: string;
         reason?: string;
+        retryAfterSeconds?: number;
       };
     };
   };
@@ -320,11 +324,13 @@ export interface Operations {
         error: "BAD_REQUEST" | "NOT_FOUND" | "RATE_LIMITED" | "STALE" | "PAUSED" | "CLOSED" | "CAP_REACHED" | "BELOW_MIN" | "RESERVE_FLOOR" | "UPSTREAM";
         message: string;
         reason?: string;
+        retryAfterSeconds?: number;
       };
       404: {
         error: "BAD_REQUEST" | "NOT_FOUND" | "RATE_LIMITED" | "STALE" | "PAUSED" | "CLOSED" | "CAP_REACHED" | "BELOW_MIN" | "RESERVE_FLOOR" | "UPSTREAM";
         message: string;
         reason?: string;
+        retryAfterSeconds?: number;
       };
     };
   };
@@ -356,11 +362,13 @@ export interface Operations {
         error: "BAD_REQUEST" | "NOT_FOUND" | "RATE_LIMITED" | "STALE" | "PAUSED" | "CLOSED" | "CAP_REACHED" | "BELOW_MIN" | "RESERVE_FLOOR" | "UPSTREAM";
         message: string;
         reason?: string;
+        retryAfterSeconds?: number;
       };
       404: {
         error: "BAD_REQUEST" | "NOT_FOUND" | "RATE_LIMITED" | "STALE" | "PAUSED" | "CLOSED" | "CAP_REACHED" | "BELOW_MIN" | "RESERVE_FLOOR" | "UPSTREAM";
         message: string;
         reason?: string;
+        retryAfterSeconds?: number;
       };
     };
   };
@@ -473,16 +481,19 @@ export interface Operations {
         error: "BAD_REQUEST" | "NOT_FOUND" | "RATE_LIMITED" | "STALE" | "PAUSED" | "CLOSED" | "CAP_REACHED" | "BELOW_MIN" | "RESERVE_FLOOR" | "UPSTREAM";
         message: string;
         reason?: string;
+        retryAfterSeconds?: number;
       };
       404: {
         error: "BAD_REQUEST" | "NOT_FOUND" | "RATE_LIMITED" | "STALE" | "PAUSED" | "CLOSED" | "CAP_REACHED" | "BELOW_MIN" | "RESERVE_FLOOR" | "UPSTREAM";
         message: string;
         reason?: string;
+        retryAfterSeconds?: number;
       };
       502: {
         error: "BAD_REQUEST" | "NOT_FOUND" | "RATE_LIMITED" | "STALE" | "PAUSED" | "CLOSED" | "CAP_REACHED" | "BELOW_MIN" | "RESERVE_FLOOR" | "UPSTREAM";
         message: string;
         reason?: string;
+        retryAfterSeconds?: number;
       };
     };
   };
@@ -532,21 +543,25 @@ export interface Operations {
         error: "BAD_REQUEST" | "NOT_FOUND" | "RATE_LIMITED" | "STALE" | "PAUSED" | "CLOSED" | "CAP_REACHED" | "BELOW_MIN" | "RESERVE_FLOOR" | "UPSTREAM";
         message: string;
         reason?: string;
+        retryAfterSeconds?: number;
       };
       404: {
         error: "BAD_REQUEST" | "NOT_FOUND" | "RATE_LIMITED" | "STALE" | "PAUSED" | "CLOSED" | "CAP_REACHED" | "BELOW_MIN" | "RESERVE_FLOOR" | "UPSTREAM";
         message: string;
         reason?: string;
+        retryAfterSeconds?: number;
       };
       409: {
         error: "BAD_REQUEST" | "NOT_FOUND" | "RATE_LIMITED" | "STALE" | "PAUSED" | "CLOSED" | "CAP_REACHED" | "BELOW_MIN" | "RESERVE_FLOOR" | "UPSTREAM";
         message: string;
         reason?: string;
+        retryAfterSeconds?: number;
       };
       502: {
         error: "BAD_REQUEST" | "NOT_FOUND" | "RATE_LIMITED" | "STALE" | "PAUSED" | "CLOSED" | "CAP_REACHED" | "BELOW_MIN" | "RESERVE_FLOOR" | "UPSTREAM";
         message: string;
         reason?: string;
+        retryAfterSeconds?: number;
       };
     };
   };
@@ -596,21 +611,25 @@ export interface Operations {
         error: "BAD_REQUEST" | "NOT_FOUND" | "RATE_LIMITED" | "STALE" | "PAUSED" | "CLOSED" | "CAP_REACHED" | "BELOW_MIN" | "RESERVE_FLOOR" | "UPSTREAM";
         message: string;
         reason?: string;
+        retryAfterSeconds?: number;
       };
       404: {
         error: "BAD_REQUEST" | "NOT_FOUND" | "RATE_LIMITED" | "STALE" | "PAUSED" | "CLOSED" | "CAP_REACHED" | "BELOW_MIN" | "RESERVE_FLOOR" | "UPSTREAM";
         message: string;
         reason?: string;
+        retryAfterSeconds?: number;
       };
       409: {
         error: "BAD_REQUEST" | "NOT_FOUND" | "RATE_LIMITED" | "STALE" | "PAUSED" | "CLOSED" | "CAP_REACHED" | "BELOW_MIN" | "RESERVE_FLOOR" | "UPSTREAM";
         message: string;
         reason?: string;
+        retryAfterSeconds?: number;
       };
       502: {
         error: "BAD_REQUEST" | "NOT_FOUND" | "RATE_LIMITED" | "STALE" | "PAUSED" | "CLOSED" | "CAP_REACHED" | "BELOW_MIN" | "RESERVE_FLOOR" | "UPSTREAM";
         message: string;
         reason?: string;
+        retryAfterSeconds?: number;
       };
     };
   };
@@ -659,21 +678,25 @@ export interface Operations {
         error: "BAD_REQUEST" | "NOT_FOUND" | "RATE_LIMITED" | "STALE" | "PAUSED" | "CLOSED" | "CAP_REACHED" | "BELOW_MIN" | "RESERVE_FLOOR" | "UPSTREAM";
         message: string;
         reason?: string;
+        retryAfterSeconds?: number;
       };
       404: {
         error: "BAD_REQUEST" | "NOT_FOUND" | "RATE_LIMITED" | "STALE" | "PAUSED" | "CLOSED" | "CAP_REACHED" | "BELOW_MIN" | "RESERVE_FLOOR" | "UPSTREAM";
         message: string;
         reason?: string;
+        retryAfterSeconds?: number;
       };
       409: {
         error: "BAD_REQUEST" | "NOT_FOUND" | "RATE_LIMITED" | "STALE" | "PAUSED" | "CLOSED" | "CAP_REACHED" | "BELOW_MIN" | "RESERVE_FLOOR" | "UPSTREAM";
         message: string;
         reason?: string;
+        retryAfterSeconds?: number;
       };
       502: {
         error: "BAD_REQUEST" | "NOT_FOUND" | "RATE_LIMITED" | "STALE" | "PAUSED" | "CLOSED" | "CAP_REACHED" | "BELOW_MIN" | "RESERVE_FLOOR" | "UPSTREAM";
         message: string;
         reason?: string;
+        retryAfterSeconds?: number;
       };
     };
   };
@@ -720,21 +743,25 @@ export interface Operations {
         error: "BAD_REQUEST" | "NOT_FOUND" | "RATE_LIMITED" | "STALE" | "PAUSED" | "CLOSED" | "CAP_REACHED" | "BELOW_MIN" | "RESERVE_FLOOR" | "UPSTREAM";
         message: string;
         reason?: string;
+        retryAfterSeconds?: number;
       };
       404: {
         error: "BAD_REQUEST" | "NOT_FOUND" | "RATE_LIMITED" | "STALE" | "PAUSED" | "CLOSED" | "CAP_REACHED" | "BELOW_MIN" | "RESERVE_FLOOR" | "UPSTREAM";
         message: string;
         reason?: string;
+        retryAfterSeconds?: number;
       };
       409: {
         error: "BAD_REQUEST" | "NOT_FOUND" | "RATE_LIMITED" | "STALE" | "PAUSED" | "CLOSED" | "CAP_REACHED" | "BELOW_MIN" | "RESERVE_FLOOR" | "UPSTREAM";
         message: string;
         reason?: string;
+        retryAfterSeconds?: number;
       };
       502: {
         error: "BAD_REQUEST" | "NOT_FOUND" | "RATE_LIMITED" | "STALE" | "PAUSED" | "CLOSED" | "CAP_REACHED" | "BELOW_MIN" | "RESERVE_FLOOR" | "UPSTREAM";
         message: string;
         reason?: string;
+        retryAfterSeconds?: number;
       };
     };
   };
@@ -785,21 +812,25 @@ export interface Operations {
         error: "BAD_REQUEST" | "NOT_FOUND" | "RATE_LIMITED" | "STALE" | "PAUSED" | "CLOSED" | "CAP_REACHED" | "BELOW_MIN" | "RESERVE_FLOOR" | "UPSTREAM";
         message: string;
         reason?: string;
+        retryAfterSeconds?: number;
       };
       404: {
         error: "BAD_REQUEST" | "NOT_FOUND" | "RATE_LIMITED" | "STALE" | "PAUSED" | "CLOSED" | "CAP_REACHED" | "BELOW_MIN" | "RESERVE_FLOOR" | "UPSTREAM";
         message: string;
         reason?: string;
+        retryAfterSeconds?: number;
       };
       409: {
         error: "BAD_REQUEST" | "NOT_FOUND" | "RATE_LIMITED" | "STALE" | "PAUSED" | "CLOSED" | "CAP_REACHED" | "BELOW_MIN" | "RESERVE_FLOOR" | "UPSTREAM";
         message: string;
         reason?: string;
+        retryAfterSeconds?: number;
       };
       502: {
         error: "BAD_REQUEST" | "NOT_FOUND" | "RATE_LIMITED" | "STALE" | "PAUSED" | "CLOSED" | "CAP_REACHED" | "BELOW_MIN" | "RESERVE_FLOOR" | "UPSTREAM";
         message: string;
         reason?: string;
+        retryAfterSeconds?: number;
       };
     };
   };
@@ -846,21 +877,25 @@ export interface Operations {
         error: "BAD_REQUEST" | "NOT_FOUND" | "RATE_LIMITED" | "STALE" | "PAUSED" | "CLOSED" | "CAP_REACHED" | "BELOW_MIN" | "RESERVE_FLOOR" | "UPSTREAM";
         message: string;
         reason?: string;
+        retryAfterSeconds?: number;
       };
       404: {
         error: "BAD_REQUEST" | "NOT_FOUND" | "RATE_LIMITED" | "STALE" | "PAUSED" | "CLOSED" | "CAP_REACHED" | "BELOW_MIN" | "RESERVE_FLOOR" | "UPSTREAM";
         message: string;
         reason?: string;
+        retryAfterSeconds?: number;
       };
       409: {
         error: "BAD_REQUEST" | "NOT_FOUND" | "RATE_LIMITED" | "STALE" | "PAUSED" | "CLOSED" | "CAP_REACHED" | "BELOW_MIN" | "RESERVE_FLOOR" | "UPSTREAM";
         message: string;
         reason?: string;
+        retryAfterSeconds?: number;
       };
       502: {
         error: "BAD_REQUEST" | "NOT_FOUND" | "RATE_LIMITED" | "STALE" | "PAUSED" | "CLOSED" | "CAP_REACHED" | "BELOW_MIN" | "RESERVE_FLOOR" | "UPSTREAM";
         message: string;
         reason?: string;
+        retryAfterSeconds?: number;
       };
     };
   };
@@ -909,21 +944,25 @@ export interface Operations {
         error: "BAD_REQUEST" | "NOT_FOUND" | "RATE_LIMITED" | "STALE" | "PAUSED" | "CLOSED" | "CAP_REACHED" | "BELOW_MIN" | "RESERVE_FLOOR" | "UPSTREAM";
         message: string;
         reason?: string;
+        retryAfterSeconds?: number;
       };
       404: {
         error: "BAD_REQUEST" | "NOT_FOUND" | "RATE_LIMITED" | "STALE" | "PAUSED" | "CLOSED" | "CAP_REACHED" | "BELOW_MIN" | "RESERVE_FLOOR" | "UPSTREAM";
         message: string;
         reason?: string;
+        retryAfterSeconds?: number;
       };
       409: {
         error: "BAD_REQUEST" | "NOT_FOUND" | "RATE_LIMITED" | "STALE" | "PAUSED" | "CLOSED" | "CAP_REACHED" | "BELOW_MIN" | "RESERVE_FLOOR" | "UPSTREAM";
         message: string;
         reason?: string;
+        retryAfterSeconds?: number;
       };
       502: {
         error: "BAD_REQUEST" | "NOT_FOUND" | "RATE_LIMITED" | "STALE" | "PAUSED" | "CLOSED" | "CAP_REACHED" | "BELOW_MIN" | "RESERVE_FLOOR" | "UPSTREAM";
         message: string;
         reason?: string;
+        retryAfterSeconds?: number;
       };
     };
   };
@@ -971,21 +1010,25 @@ export interface Operations {
         error: "BAD_REQUEST" | "NOT_FOUND" | "RATE_LIMITED" | "STALE" | "PAUSED" | "CLOSED" | "CAP_REACHED" | "BELOW_MIN" | "RESERVE_FLOOR" | "UPSTREAM";
         message: string;
         reason?: string;
+        retryAfterSeconds?: number;
       };
       404: {
         error: "BAD_REQUEST" | "NOT_FOUND" | "RATE_LIMITED" | "STALE" | "PAUSED" | "CLOSED" | "CAP_REACHED" | "BELOW_MIN" | "RESERVE_FLOOR" | "UPSTREAM";
         message: string;
         reason?: string;
+        retryAfterSeconds?: number;
       };
       409: {
         error: "BAD_REQUEST" | "NOT_FOUND" | "RATE_LIMITED" | "STALE" | "PAUSED" | "CLOSED" | "CAP_REACHED" | "BELOW_MIN" | "RESERVE_FLOOR" | "UPSTREAM";
         message: string;
         reason?: string;
+        retryAfterSeconds?: number;
       };
       502: {
         error: "BAD_REQUEST" | "NOT_FOUND" | "RATE_LIMITED" | "STALE" | "PAUSED" | "CLOSED" | "CAP_REACHED" | "BELOW_MIN" | "RESERVE_FLOOR" | "UPSTREAM";
         message: string;
         reason?: string;
+        retryAfterSeconds?: number;
       };
     };
   };
@@ -1031,21 +1074,25 @@ export interface Operations {
         error: "BAD_REQUEST" | "NOT_FOUND" | "RATE_LIMITED" | "STALE" | "PAUSED" | "CLOSED" | "CAP_REACHED" | "BELOW_MIN" | "RESERVE_FLOOR" | "UPSTREAM";
         message: string;
         reason?: string;
+        retryAfterSeconds?: number;
       };
       404: {
         error: "BAD_REQUEST" | "NOT_FOUND" | "RATE_LIMITED" | "STALE" | "PAUSED" | "CLOSED" | "CAP_REACHED" | "BELOW_MIN" | "RESERVE_FLOOR" | "UPSTREAM";
         message: string;
         reason?: string;
+        retryAfterSeconds?: number;
       };
       409: {
         error: "BAD_REQUEST" | "NOT_FOUND" | "RATE_LIMITED" | "STALE" | "PAUSED" | "CLOSED" | "CAP_REACHED" | "BELOW_MIN" | "RESERVE_FLOOR" | "UPSTREAM";
         message: string;
         reason?: string;
+        retryAfterSeconds?: number;
       };
       502: {
         error: "BAD_REQUEST" | "NOT_FOUND" | "RATE_LIMITED" | "STALE" | "PAUSED" | "CLOSED" | "CAP_REACHED" | "BELOW_MIN" | "RESERVE_FLOOR" | "UPSTREAM";
         message: string;
         reason?: string;
+        retryAfterSeconds?: number;
       };
     };
   };
@@ -1091,21 +1138,25 @@ export interface Operations {
         error: "BAD_REQUEST" | "NOT_FOUND" | "RATE_LIMITED" | "STALE" | "PAUSED" | "CLOSED" | "CAP_REACHED" | "BELOW_MIN" | "RESERVE_FLOOR" | "UPSTREAM";
         message: string;
         reason?: string;
+        retryAfterSeconds?: number;
       };
       404: {
         error: "BAD_REQUEST" | "NOT_FOUND" | "RATE_LIMITED" | "STALE" | "PAUSED" | "CLOSED" | "CAP_REACHED" | "BELOW_MIN" | "RESERVE_FLOOR" | "UPSTREAM";
         message: string;
         reason?: string;
+        retryAfterSeconds?: number;
       };
       409: {
         error: "BAD_REQUEST" | "NOT_FOUND" | "RATE_LIMITED" | "STALE" | "PAUSED" | "CLOSED" | "CAP_REACHED" | "BELOW_MIN" | "RESERVE_FLOOR" | "UPSTREAM";
         message: string;
         reason?: string;
+        retryAfterSeconds?: number;
       };
       502: {
         error: "BAD_REQUEST" | "NOT_FOUND" | "RATE_LIMITED" | "STALE" | "PAUSED" | "CLOSED" | "CAP_REACHED" | "BELOW_MIN" | "RESERVE_FLOOR" | "UPSTREAM";
         message: string;
         reason?: string;
+        retryAfterSeconds?: number;
       };
     };
   };
@@ -1160,21 +1211,25 @@ export interface Operations {
         error: "BAD_REQUEST" | "NOT_FOUND" | "RATE_LIMITED" | "STALE" | "PAUSED" | "CLOSED" | "CAP_REACHED" | "BELOW_MIN" | "RESERVE_FLOOR" | "UPSTREAM";
         message: string;
         reason?: string;
+        retryAfterSeconds?: number;
       };
       404: {
         error: "BAD_REQUEST" | "NOT_FOUND" | "RATE_LIMITED" | "STALE" | "PAUSED" | "CLOSED" | "CAP_REACHED" | "BELOW_MIN" | "RESERVE_FLOOR" | "UPSTREAM";
         message: string;
         reason?: string;
+        retryAfterSeconds?: number;
       };
       409: {
         error: "BAD_REQUEST" | "NOT_FOUND" | "RATE_LIMITED" | "STALE" | "PAUSED" | "CLOSED" | "CAP_REACHED" | "BELOW_MIN" | "RESERVE_FLOOR" | "UPSTREAM";
         message: string;
         reason?: string;
+        retryAfterSeconds?: number;
       };
       502: {
         error: "BAD_REQUEST" | "NOT_FOUND" | "RATE_LIMITED" | "STALE" | "PAUSED" | "CLOSED" | "CAP_REACHED" | "BELOW_MIN" | "RESERVE_FLOOR" | "UPSTREAM";
         message: string;
         reason?: string;
+        retryAfterSeconds?: number;
       };
     };
   };
@@ -1220,21 +1275,25 @@ export interface Operations {
         error: "BAD_REQUEST" | "NOT_FOUND" | "RATE_LIMITED" | "STALE" | "PAUSED" | "CLOSED" | "CAP_REACHED" | "BELOW_MIN" | "RESERVE_FLOOR" | "UPSTREAM";
         message: string;
         reason?: string;
+        retryAfterSeconds?: number;
       };
       404: {
         error: "BAD_REQUEST" | "NOT_FOUND" | "RATE_LIMITED" | "STALE" | "PAUSED" | "CLOSED" | "CAP_REACHED" | "BELOW_MIN" | "RESERVE_FLOOR" | "UPSTREAM";
         message: string;
         reason?: string;
+        retryAfterSeconds?: number;
       };
       409: {
         error: "BAD_REQUEST" | "NOT_FOUND" | "RATE_LIMITED" | "STALE" | "PAUSED" | "CLOSED" | "CAP_REACHED" | "BELOW_MIN" | "RESERVE_FLOOR" | "UPSTREAM";
         message: string;
         reason?: string;
+        retryAfterSeconds?: number;
       };
       502: {
         error: "BAD_REQUEST" | "NOT_FOUND" | "RATE_LIMITED" | "STALE" | "PAUSED" | "CLOSED" | "CAP_REACHED" | "BELOW_MIN" | "RESERVE_FLOOR" | "UPSTREAM";
         message: string;
         reason?: string;
+        retryAfterSeconds?: number;
       };
     };
   };
@@ -1313,6 +1372,7 @@ export interface Operations {
         error: "BAD_REQUEST" | "NOT_FOUND" | "RATE_LIMITED" | "STALE" | "PAUSED" | "CLOSED" | "CAP_REACHED" | "BELOW_MIN" | "RESERVE_FLOOR" | "UPSTREAM";
         message: string;
         reason?: string;
+        retryAfterSeconds?: number;
       };
     };
   };
@@ -1347,6 +1407,7 @@ export interface Operations {
         error: "BAD_REQUEST" | "NOT_FOUND" | "RATE_LIMITED" | "STALE" | "PAUSED" | "CLOSED" | "CAP_REACHED" | "BELOW_MIN" | "RESERVE_FLOOR" | "UPSTREAM";
         message: string;
         reason?: string;
+        retryAfterSeconds?: number;
       };
     };
   };
@@ -1438,6 +1499,7 @@ export interface Operations {
         error: "BAD_REQUEST" | "NOT_FOUND" | "RATE_LIMITED" | "STALE" | "PAUSED" | "CLOSED" | "CAP_REACHED" | "BELOW_MIN" | "RESERVE_FLOOR" | "UPSTREAM";
         message: string;
         reason?: string;
+        retryAfterSeconds?: number;
       };
     };
   };
@@ -1480,11 +1542,13 @@ export interface Operations {
         error: "BAD_REQUEST" | "NOT_FOUND" | "RATE_LIMITED" | "STALE" | "PAUSED" | "CLOSED" | "CAP_REACHED" | "BELOW_MIN" | "RESERVE_FLOOR" | "UPSTREAM";
         message: string;
         reason?: string;
+        retryAfterSeconds?: number;
       };
       502: {
         error: "BAD_REQUEST" | "NOT_FOUND" | "RATE_LIMITED" | "STALE" | "PAUSED" | "CLOSED" | "CAP_REACHED" | "BELOW_MIN" | "RESERVE_FLOOR" | "UPSTREAM";
         message: string;
         reason?: string;
+        retryAfterSeconds?: number;
       };
     };
   };
@@ -1527,16 +1591,19 @@ export interface Operations {
         error: "BAD_REQUEST" | "NOT_FOUND" | "RATE_LIMITED" | "STALE" | "PAUSED" | "CLOSED" | "CAP_REACHED" | "BELOW_MIN" | "RESERVE_FLOOR" | "UPSTREAM";
         message: string;
         reason?: string;
+        retryAfterSeconds?: number;
       };
       404: {
         error: "BAD_REQUEST" | "NOT_FOUND" | "RATE_LIMITED" | "STALE" | "PAUSED" | "CLOSED" | "CAP_REACHED" | "BELOW_MIN" | "RESERVE_FLOOR" | "UPSTREAM";
         message: string;
         reason?: string;
+        retryAfterSeconds?: number;
       };
       502: {
         error: "BAD_REQUEST" | "NOT_FOUND" | "RATE_LIMITED" | "STALE" | "PAUSED" | "CLOSED" | "CAP_REACHED" | "BELOW_MIN" | "RESERVE_FLOOR" | "UPSTREAM";
         message: string;
         reason?: string;
+        retryAfterSeconds?: number;
       };
     };
   };
@@ -1577,6 +1644,7 @@ export interface Operations {
         error: "BAD_REQUEST" | "NOT_FOUND" | "RATE_LIMITED" | "STALE" | "PAUSED" | "CLOSED" | "CAP_REACHED" | "BELOW_MIN" | "RESERVE_FLOOR" | "UPSTREAM";
         message: string;
         reason?: string;
+        retryAfterSeconds?: number;
       };
     };
   };
@@ -1609,6 +1677,7 @@ export interface Operations {
         error: "BAD_REQUEST" | "NOT_FOUND" | "RATE_LIMITED" | "STALE" | "PAUSED" | "CLOSED" | "CAP_REACHED" | "BELOW_MIN" | "RESERVE_FLOOR" | "UPSTREAM";
         message: string;
         reason?: string;
+        retryAfterSeconds?: number;
       };
     };
   };
@@ -1637,11 +1706,13 @@ export interface Operations {
         error: "BAD_REQUEST" | "NOT_FOUND" | "RATE_LIMITED" | "STALE" | "PAUSED" | "CLOSED" | "CAP_REACHED" | "BELOW_MIN" | "RESERVE_FLOOR" | "UPSTREAM";
         message: string;
         reason?: string;
+        retryAfterSeconds?: number;
       };
       502: {
         error: "BAD_REQUEST" | "NOT_FOUND" | "RATE_LIMITED" | "STALE" | "PAUSED" | "CLOSED" | "CAP_REACHED" | "BELOW_MIN" | "RESERVE_FLOOR" | "UPSTREAM";
         message: string;
         reason?: string;
+        retryAfterSeconds?: number;
       };
     };
   };
@@ -1671,6 +1742,7 @@ export interface Operations {
         error: "BAD_REQUEST" | "NOT_FOUND" | "RATE_LIMITED" | "STALE" | "PAUSED" | "CLOSED" | "CAP_REACHED" | "BELOW_MIN" | "RESERVE_FLOOR" | "UPSTREAM";
         message: string;
         reason?: string;
+        retryAfterSeconds?: number;
       };
     };
   };

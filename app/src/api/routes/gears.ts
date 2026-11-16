@@ -3,6 +3,7 @@ import { getGear, listGears } from "../../db/queries/gears";
 import { readActivePauses, readFreshness } from "../../db/queries/status";
 import { buildGearView } from "../gear-view";
 import { resolveGear } from "../resolve";
+import { CACHE } from "../http-cache";
 import { defineRoute } from "../route-kit";
 import { Hex32, MetaFields, metaOf, notFound, z } from "../schemas";
 import { nowOf, type ApiDependencies } from "../types";
@@ -20,12 +21,12 @@ const GearList = z.object({ ...MetaFields, gears: z.array(GearSchema) }).openapi
 const GearOne = z.object({ ...MetaFields, gear: GearSchema }).openapi("GearOne");
 
 export function registerGearRoutes(app: OpenAPIHono, deps: ApiDependencies): void {
-  defineRoute(app, { method: "get", path: "/v1/gears", summary: "All gears with price, daily toll, spread, cap and sell mode", tag: "gears", response: GearList, cache: "public, max-age=5", errors: [] }, async () => {
+  defineRoute(app, { method: "get", path: "/v1/gears", summary: "All gears with price, daily toll, spread, cap and sell mode", tag: "gears", response: GearList, cache: CACHE.price, errors: [] }, async () => {
     const now = nowOf(deps);
     const [rows, pauses, fresh] = await Promise.all([listGears(deps.sql), readActivePauses(deps.sql), readFreshness(deps.sql, now)]);
     return { ...metaOf(fresh), gears: rows.map((r) => buildGearView(r, deps.deployment, pauses, now)) };
   });
-  defineRoute(app, { method: "get", path: "/v1/gears/{id}", summary: "One gear by symbol or id", tag: "gears", params: z.object({ id: z.string().min(1).max(80) }), response: GearOne, cache: "public, max-age=5", errors: [400, 404] }, async (context, { params }) => {
+  defineRoute(app, { method: "get", path: "/v1/gears/{id}", summary: "One gear by symbol or id", tag: "gears", params: z.object({ id: z.string().min(1).max(80) }), response: GearOne, cache: CACHE.price, errors: [400, 404] }, async (context, { params }) => {
     const ref = resolveGear(deps.deployment, params.id);
     if (!ref) return notFound(context, "Unknown gear.");
     const now = nowOf(deps);

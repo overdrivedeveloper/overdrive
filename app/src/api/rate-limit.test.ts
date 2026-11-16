@@ -181,3 +181,17 @@ test("burst_returns_429_and_ipv6_shares_a_bucket", async () => {
     expect((await intent()).status).toBe(429);
   } finally { await h.close(); }
 });
+
+test("the 61st request in a minute gets a 429 that says how many seconds to wait", async () => {
+  let now = 10_000;
+  const server = app(60, () => now);
+  const hit = () => server.request("/", { headers: { "cf-connecting-ip": "9.9.9.9" } });
+  for (let i = 0; i < 60; i++) expect((await hit()).status).toBe(200);
+  now = 25_000; // 15 seconds into the minute
+  const limited = await hit();
+  expect(limited.status).toBe(429);
+  expect(limited.headers.get("retry-after")).toBe("45");
+  expect(await limited.json()).toEqual({ error: "RATE_LIMITED", message: "Too many requests. Try again in 45 seconds.", retryAfterSeconds: 45 });
+  now = 69_000; // one second left
+  expect(((await (await hit()).json()) as any).message).toBe("Too many requests. Try again in 1 second.");
+});

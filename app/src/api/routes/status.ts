@@ -1,5 +1,6 @@
 import type { OpenAPIHono } from "@hono/zod-openapi";
 import { readActivePauses, readFreshness, readServices } from "../../db/queries/status";
+import { CACHE } from "../http-cache";
 import { defineRoute } from "../route-kit";
 import { Iso, MetaFields, metaOf, z } from "../schemas";
 import { nowOf, type ApiDependencies } from "../types";
@@ -21,7 +22,7 @@ const Status = z.object({
 export const WHO_CAN_UNPAUSE = "The timelock, after its 48 hour delay (the guardian can only pause).";
 
 export function registerStatusRoutes(app: OpenAPIHono, deps: ApiDependencies): void {
-  defineRoute(app, { method: "get", path: "/v1/status", summary: "Indexer lag, service heartbeats and pauses", tag: "system", response: Status, cache: "public, max-age=5", errors: [] }, async () => {
+  defineRoute(app, { method: "get", path: "/v1/status", summary: "Indexer lag, service heartbeats and pauses", tag: "system", response: Status, cache: CACHE.price, errors: [] }, async () => {
     const fresh = await readFreshness(deps.sql, nowOf(deps));
     const [services, pauses] = await Promise.all([readServices(deps.sql), readActivePauses(deps.sql)]);
     return {

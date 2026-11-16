@@ -908,6 +908,10 @@
           },
           "reason": {
             "type": "string"
+          },
+          "retryAfterSeconds": {
+            "type": "integer",
+            "exclusiveMinimum": 0
           }
         },
         "required": [
