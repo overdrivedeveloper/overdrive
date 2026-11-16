@@ -1,5 +1,11 @@
 # Changelog
 
+## Update 15: MCP dry run and session-limit refusal
+
+2026-12-19 (UTC) - [commit 3c14675b38](https://github.com/overdrivedeveloper/overdrive/commit/3c14675b38b08a46164a9d59f0239973a646b9fa)
+
+The Overdrive MCP buy and sell tools (od_buy_gear and od_sell_gear) now accept dry_run. With dry_run set to true, nothing is built, signed or sent, and the result shows the quote and what would be ordered. The server operator can also set a session limit (MCP_SESSION_LIMIT_USDG). A buy that would go over it is refused with LIMIT_EXCEEDED, the limit and the amount, and only spend that was sent counts. The limit adds to the owner's on-chain policy and never replaces it. To check it, call od_buy_gear with dry_run true from an MCP client.
+
 ## Update 13: MCP tools: toll estimate and explain quote
 
 2026-12-19 (UTC) - [commit d242536b5c](https://github.com/overdrivedeveloper/overdrive/commit/d242536b5c6ebe6cd345c3e00e749844deab310a)
