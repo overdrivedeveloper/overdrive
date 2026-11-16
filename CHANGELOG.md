@@ -1,5 +1,11 @@
 # Changelog
 
+## Update 5: Governor read routes: exit reserve and exposure
+
+2026-12-19 (UTC) - [commit d2064f3ce3](https://github.com/overdrivedeveloper/overdrive/commit/d2064f3ce3da8eb8335d8af15461843ef11aa926)
+
+Overdrive now has two read routes for the Governor. /v1/governor/exit-reserve shows the reserve, its floor and their ratio to 4 decimal places. A ratio under 1 means the reserve is below its floor and new buys wait. /v1/governor/exposure shows the Governor's exposure by name: delta, gamma, hedge delta and the part left unhedged, in raw USDG. To check it, call both routes and compare the ratio with reserveUsdg divided by floorUsdg.
+
 ## Update 4: Toll and value history routes
 
 2026-12-19 (UTC) - [commit f95841d44f](https://github.com/overdrivedeveloper/overdrive/commit/f95841d44f4c3b30c578170e7280423c1d8387c3)
