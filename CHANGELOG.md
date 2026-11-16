@@ -1,5 +1,11 @@
 # Changelog
 
+## Update 2: Markets status route
+
+2026-12-18 (UTC) - [commit bb63964bd6](https://github.com/overdrivedeveloper/overdrive/commit/bb63964bd60dbba562e9127d37c23c42a5e562ff)
+
+Overdrive now has one route that shows which markets are open: /v1/markets/status. Each name comes back as open, closed or paused, with its session, the next open and the next close in UTC, and the pause reason if there is one. US stocks follow the 24/5 session calendar and crypto markets are always open. To check it, call https://api.get-overdrive.com/v1/markets/status and read the state of each name. On a Saturday, US stocks should show closed.
+
 ## Fix: list the 10 live gears and the $OVRD address in the record and README
 
 2026-12-18 (UTC) - [commit 0b2f8f3095](https://github.com/overdrivedeveloper/overdrive/commit/0b2f8f3095358d904e667b1abf0f5e08d513c1bf)
