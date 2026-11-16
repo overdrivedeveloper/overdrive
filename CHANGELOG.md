@@ -1,5 +1,11 @@
 # Changelog
 
+## Update 22: Site checks: links and page weight
+
+2026-12-19 (UTC) - [commit 5edd424d87](https://github.com/overdrivedeveloper/overdrive/commit/5edd424d875a4b61fd46ab641eb715e187249f10)
+
+Two site checks are added to the public repo. .github/scripts/check-links.sh finds broken internal links in the site source. .github/scripts/page-weight.sh fails if any built page is over 300 KB gzipped, counting its own scripts and stylesheets. The links check also runs as a test (web/tests/links.test.ts). To check it, run both scripts from the public repo.
+
 ## Update 21: Glossary and liquidation FAQ
 
 2026-12-19 (UTC) - [commit 128e17e2b1](https://github.com/overdrivedeveloper/overdrive/commit/128e17e2b179ab9854b21096e6ef7b375bdbd15e)
