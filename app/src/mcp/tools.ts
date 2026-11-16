@@ -2,6 +2,7 @@ import { formatUnits, getAddress, type Address, type Hex } from "viem";
 import { z } from "zod";
 import { ToolError, type ApiClient } from "./api-client";
 import { encodeRouterCall, routerCallFromIntent, sendRouterCall, type AgentRuntime, type BackPlan, type Intent, type Mode, type RouterCall } from "./agent";
+import { READ_INFO_TOOLS } from "./read-tools";
 import { assertPinned, type PinnedDeployment, type ServedConfig } from "./pinned";
 
 // Every string that came from the API or the chain is returned inside a `data` field. Tool descriptions are static. No
@@ -291,9 +292,9 @@ const exit = defineTool({
   run: async (context) => ({ data: await context.api.get("/v1/exit") }),
 });
 
-export const READ_TOOLS: readonly ToolDefinition<any>[] = [gears, quote, positions, governor, exit];
+export const READ_TOOLS: readonly ToolDefinition<any>[] = [gears, quote, positions, governor, exit, ...READ_INFO_TOOLS];
 export const WRITE_TOOLS: readonly ToolDefinition<any>[] = [buy, sell, back];
-export const TOOLS: readonly ToolDefinition<any>[] = [gears, quote, buy, sell, back, positions, governor, exit];
+export const TOOLS: readonly ToolDefinition<any>[] = [gears, quote, buy, sell, back, positions, governor, exit, ...READ_INFO_TOOLS];
 export const TOOL_NAMES = TOOLS.map((t) => t.name);
 /** R1: no key means only the read tools and od_quote; a key registers the write tools, which send only in send mode. */
 export const toolsFor = (mode: Mode): readonly ToolDefinition<any>[] => (mode === "read_only" ? READ_TOOLS : TOOLS);

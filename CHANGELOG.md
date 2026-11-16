@@ -102,6 +102,12 @@ Overdrive now has one route that shows which markets are open: /v1/markets/statu
 
 Sync app/deployments/mainnet.json from chain 4663 with record-sync (10 gears, 5 markets, checksummed $OVRD address), regenerate the README Deployment section, the SDK address table and the MCP pin, state that the gears were listed and seeded on 2026-12-18, and allow the exact public gear ids, pool ids, token addresses and listing tx in the guards. The exit page CLI test now checks the mainnet refusal of --allow-incomplete, since the mainnet record is complete.
 
+## Update 1: Health route with indexer lag
+
+2026-12-18 (UTC) - [commit aa22b66357](https://github.com/overdrivedeveloper/overdrive/commit/aa22b66357d71e99803e85eb42ed42150e153b71)
+
+Overdrive now has a health route at /v1/health. It returns status ok, or degraded when the indexer is more than 30 blocks behind the chain, has not reported yet, or its data is stale. It also returns lagBlocks, eventsPerMinute (over the last five minutes) and the last indexed block. To check it, call https://api.get-overdrive.com/v1/health and read the status and lagBlocks fields. The tests that cover it are in the release commit.
+
 ## Unreleased
 
 Nothing is released or deployed yet. What exists in the repository:
