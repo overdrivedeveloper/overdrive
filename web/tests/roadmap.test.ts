@@ -43,15 +43,15 @@ describe('LIVE only when the changelog entry exists', () => {
     expect(statusOf(item(12), live)).toBe('Scheduled');
   });
   test('an entry by number and title makes the item LIVE', () => {
-    const log = LOG('### Update 2: Status page\n\nOverdrive now has a status page.');
+    const log = LOG('### Update 2: Markets status route\n\nOverdrive now has one route that shows which markets are open.');
     expect(hasChangelogEntry(item(2), log)).toBe(true);
     expect(liveIds(log)).toEqual(['update-2']);
   });
   test('a near miss does not count', () => {
     expect(hasChangelogEntry(item(1), LOG('- update-12: Glossary and liquidation FAQ'))).toBe(false);
     expect(hasChangelogEntry(item(1), LOG('- Update 11: Cache headers and a clear 429'))).toBe(false);
-    expect(hasChangelogEntry(item(2), LOG('- Update 2: Status page tweaks are planned'))).toBe(true);
-    expect(hasChangelogEntry(item(2), LOG('- Update 3: Status page'))).toBe(false);
+    expect(hasChangelogEntry(item(2), LOG('- Update 2: Markets status route tweaks are planned'))).toBe(true);
+    expect(hasChangelogEntry(item(2), LOG('- Update 3: Markets status route'))).toBe(false);
   });
   test("today's CHANGELOG.md has none of the 25", () => {
     expect(liveIds(readFileSync(join(import.meta.dir, '../../CHANGELOG.md'), 'utf8'))).toEqual([]);
