@@ -47,12 +47,12 @@
   ],
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/ovrddev/overdrive.git",
+    "url": "git+https://github.com/overdrivedeveloper/overdrive.git",
     "directory": "sdk"
   },
-  "homepage": "https://github.com/ovrddev/overdrive/tree/main/sdk#readme",
+  "homepage": "https://github.com/overdrivedeveloper/overdrive/tree/main/sdk#readme",
   "bugs": {
-    "url": "https://github.com/ovrddev/overdrive/issues"
+    "url": "https://github.com/overdrivedeveloper/overdrive/issues"
   },
   "publishConfig": {
     "access": "public",

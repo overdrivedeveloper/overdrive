@@ -3,8 +3,13 @@
 A typed TypeScript client for the Overdrive API on Robinhood Chain. It reads gears, the daily toll, the Governor and the exit
 reserve, returns exact quotes, and builds unsigned transaction intents. It holds no key and sends nothing: you sign with your own wallet.
 
+Not yet published on npm. Build it from source (needs Bun):
+
 ```sh
-npm install ovrd
+git clone https://github.com/overdrivedeveloper/overdrive.git
+cd overdrive/sdk
+bun install
+bun run build   # writes dist/
 ```
 
 ```ts
@@ -30,7 +35,7 @@ if (q.buyable) {
 - Behaviour: ETag revalidation, a request timeout, bounded retry on 429, `OverdriveApiError(status, code, reason)`. A stale flag is returned, never thrown.
 
 ## Claims you can check yourself
-Each line says how. Nothing here is a claim about a deployment that does not exist yet.
+Each line says how. The `npm` checks apply once the package is published.
 
 | Claim | Check |
 |---|---|
@@ -42,7 +47,7 @@ Each line says how. Nothing here is a claim about a deployment that does not exi
 | Built from the public source by GitHub Actions with provenance | `npm view ovrd dist.attestations`, once published |
 
 ## Honest limits
-- The committed deployment file has only the local test chain filled in so far. Until mainnet addresses are committed, `verifyIntent` for chain 4663 refuses every intent, by design (fail closed).
+- The mainnet addresses of the 2026-11-21 deploy are committed (`app/deployments/mainnet.json`, generated into `src/deployments.generated.ts`). `verifyIntent` for chain 4663 accepts only targets, spenders and tokens in that file, so a gear not recorded there is refused, by design (fail closed).
 - Quotes are exact for the block they name and expire (`expiresAt`). Nothing here is a promise about price or return.
 
 ## Development

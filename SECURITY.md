@@ -1,6 +1,6 @@
 # Security policy
 
-Overdrive is in development and not yet deployed on mainnet. There is no outside audit. The contracts have had internal review rounds only, graded 8.9 of 10 at the tag `audit-2026-11-15` (the list is in `security/AUDITS.md`); review the code yourself before committing funds.
+Overdrive is deployed on Robinhood Chain mainnet (chain `4663`): the contracts since 2026-11-21, the first gears listed on 2026-12-18. Unaudited: there is no outside audit. The contracts have had internal review rounds only, graded 8.9 of 10 at private dev commit `96d4225` (the list is in `security/AUDITS.md`); review the code yourself before committing funds.
 
 ## Reporting a vulnerability
 
@@ -8,7 +8,7 @@ Use GitHub private vulnerability reporting: open the repository's Security tab a
 
 ## Scope
 
-Reviewed commit: the commit that carries the audit tag `audit-2026-11-15` (private dev commit `96d4225`). Since the tag, the only change under `contracts/src` is NatSpec comments (`git diff audit-2026-11-15 -- contracts/src`). `contracts/AUDIT-SCOPE.md` lists every contract file in scope and is checked against `contracts/src` by `.github/scripts/ci-local.sh`, so the list is exact at whichever commit is tagged. The contracts are frozen at that commit and findings are reported against it. The mainnet deployment of 2026-11-21 (addresses in the README Deployment section and `app/deployments/mainnet.json`) was built from the private dev commit `430a769`.
+Reviewed commit: private dev commit `96d4225` (the internal review tag is not published in this repository). Since that commit, the only change under `contracts/src` is NatSpec comments. `contracts/AUDIT-SCOPE.md` lists every contract file in scope and is checked against `contracts/src` by `.github/scripts/ci-local.sh`, so the list is exact at every commit. The contracts are frozen at that commit and findings are reported against it. The mainnet deployment of 2026-11-21 (addresses in the README Deployment section and `app/deployments/mainnet.json`) was built from the private dev commit `430a769`.
 
 The $OVRD token (`0x0f49c62d6b594323f7e61a8578c48d41b5e889e2` on Robinhood Chain `4663`) was issued by a launchpad. It is not one of the reviewed contracts; Overdrive's contracts only read it (staking and the burn route).
 
@@ -169,7 +169,7 @@ All other state-changing functions (trade, queue fill and cancel, accrue, poke, 
 ## Pause and unpause runbook
 
 Who acts, in order, when something looks wrong. Names and phone numbers of the signers are kept in the private ops
-file (never in this repository); this table names the roles. Fill the private file before the first deploy.
+file (never in this repository); this table names the roles. Keep the private file current on every signer change.
 
 | Role | Does | Time |
 | --- | --- | --- |
@@ -213,7 +213,7 @@ The guardian cannot unpause. Only the admin Safe can, through the timelock, so e
 
 ### Drills
 
-Run the whole sequence on a fork before launch and after any role change: pause with the guardian, confirm the alert, confirm a sell still works, schedule and execute the unpause on a fast-forwarded timelock.
+Run the whole sequence on a mainnet fork after any role change: pause with the guardian, confirm the alert, confirm a sell still works, schedule and execute the unpause on a fast-forwarded timelock.
 
 ## Accepted risks
 
@@ -224,7 +224,7 @@ Known and accepted for the first release, stated generically:
 - A stock gear cannot be sold at once while its market is closed, unknown or halted unless Pyth has a print inside `refMaxAge` (I7-1 below): the sell is refused with `UseQueue`, the holder queues it, and it fills at the first live feed round after the reopen. Pyth does not print stock prices at the weekend, so in practice a weekend exit waits for Sunday 20:00 Eastern plus the first feed round. Queued tokens keep paying the toll and can be cancelled at any time.
 - A backer vault minted at the minimum ratio can become sealable at a market reopen after a weekend if the reference price moves against it.
 - Off-chain components (volatility signer, keeper, hedger) can be late; on-chain guards bound the effect of stale data but do not remove it.
-- No outside audit (owner decision D40, 2026-11-15): launch rests on the internal reviews listed in `security/AUDITS.md` (8.9 of 10 at tag `audit-2026-11-15`, mutation score 90.6%). An internal review is a strong pre-audit signal, not a substitute for a human audit before large deposits.
+- No outside audit (owner decision D40, 2026-11-15): launch rests on the internal reviews listed in `security/AUDITS.md` (8.9 of 10 at private dev commit `96d4225`, mutation score 90.6%). An internal review is a strong pre-audit signal, not a substitute for a human audit before large deposits.
 - No L2 sequencer uptime feed (ORC-7). Robinhood Chain (4663) publishes no Chainlink sequencer uptime feed, so `ODOracleGuard` is deployed with `sequencerFeed` = 0 (`script/lib/SystemDeployer.sol:139`, last constructor argument) and `_sequencerDown` (`ODOracleGuard.sol:656`) is never consulted. A sequencer outage is covered instead by the staleness rules below: a feed round older than its window reads HALTED, so buys and any action that needs a live price stop (fail closed), and a stock sell needs a Pyth print inside `refMaxAge` or it queues. The post-deploy check fails with `SEQUENCER` if a feed is ever set on 4663 or 46630 (`script/lib/SystemChecks.sol` `_checkSequencer`, test `PostDeployCheck.t.sol:test_FailsOnSequencerFeedOnRhc`). If a feed appears it needs a new guard, through the timelock.
 
 ### Known residuals

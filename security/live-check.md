@@ -1,7 +1,11 @@
-# Live deployment check (LIVE-CHECK): PENDING
+# Live deployment check (LIVE-CHECK)
 
-Status: **pending, nothing is deployed on mainnet yet.** This file is a placeholder; it is replaced by the release
-gate right after the mainnet deploy, never written by hand.
+Status: mainnet deploy of 2026-11-21 on Robinhood Chain (`4663`).
+
+- Post-deploy check: **PASS**, recorded in `post-deploy-mainnet.txt` with the deploy commit.
+- Sourcify: 18 of 18 contracts verified, all as `match` (a partial match: bytecode equal, metadata hash not; none
+  `exact_match`), recorded in `sourcify-mainnet.txt`.
+- `verify-deployment.sh` PASS/FAIL lines (step 2 below): not recorded in this file yet.
 
 What fills it (all read-only, public RPC, no key):
 
@@ -14,4 +18,4 @@ What fills it (all read-only, public RPC, no key):
    every contract must read `exact_match` or `match` (a partial match: bytecode equal, metadata hash not; the stage
    warns on it).
 
-Until all three are committed here with the deploy commit, treat the deployment as unverified.
+Steps 1 and 3 are committed here. Until step 2's lines are added, compare the code at the recorded addresses yourself.

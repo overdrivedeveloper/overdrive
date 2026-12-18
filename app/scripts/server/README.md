@@ -40,7 +40,7 @@ migrate unit run inside the same slice. A deploy build runs in its own 768M scop
 Order for the owner: `provision.sh --preflight`, then `provision.sh` (set `CADDY_ADD_IMPORT=1` only if the main Caddyfile has
 no `import /etc/caddy/conf.d/*.caddy` line and you accept one appended line), fill the env file, copy keystores into
 `/etc/overdrive/keys` (crank, hedger unless hedging is off, liquidator, vol-signer, and vol-sender when `VOL_SEND=1`), run
-`provision.sh --service-users`, then `deploy.sh`. The runbook is `docs/runbooks/server-bringup.md`.
+`provision.sh --service-users`, then `deploy.sh`.
 
 ## Hedging off
 Hedging is off unless the owner turns it on. `HEDGER_ENABLED=0` (the `env.example` default), or an empty `HEDGER_VENUES`, in
