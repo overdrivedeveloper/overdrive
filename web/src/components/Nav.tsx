@@ -68,6 +68,7 @@ export function Nav({navigate}: {navigate:(path:string)=>void}) {
           >
             {nav.request}
           </a>
+          <a href="/how-it-works" className="link-underline hidden px-2 opacity-80 transition-opacity hover:opacity-100 sm:block">Docs</a>
           <a
             href="/dashboard"
             onClick={(e)=>{if (!e.metaKey && !e.ctrlKey && !e.shiftKey && e.button === 0) {e.preventDefault();navigate("/dashboard")}}}
@@ -85,7 +86,7 @@ export function Nav({navigate}: {navigate:(path:string)=>void}) {
           <button type="button" className="ml-1 grid h-9 w-9 place-items-center rounded-full border border-current/20 md:hidden" aria-label={menuOpen ? "Close navigation" : "Open navigation"} aria-expanded={menuOpen} onClick={()=>setMenuOpen(!menuOpen)}>{menuOpen ? "×" : "☰"}</button>
         </div>
       </nav>
-      {menuOpen && <div className="flex flex-col gap-5 border-t border-current/10 px-5 py-6 md:hidden">{nav.links.map((label,i)=><a key={label} href={targets[i]} onClick={(e)=>{setMenuOpen(false);if(!e.metaKey&&!e.ctrlKey&&!e.shiftKey){e.preventDefault();scrollToHash(targets[i])}}} className="font-mono text-sm uppercase">{label}</a>)}</div>}
+      {menuOpen && <div className="flex flex-col gap-5 border-t border-current/10 px-5 py-6 md:hidden">{nav.links.map((label,i)=><a key={label} href={targets[i]} onClick={(e)=>{setMenuOpen(false);if(!e.metaKey&&!e.ctrlKey&&!e.shiftKey){e.preventDefault();scrollToHash(targets[i])}}} className="font-mono text-sm uppercase">{label}</a>)}<a href="/how-it-works" className="font-mono text-sm uppercase">Docs</a></div>}
     </header>
   );
 }
