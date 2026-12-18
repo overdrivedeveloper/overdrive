@@ -10,6 +10,8 @@ Use GitHub private vulnerability reporting: open the repository's Security tab a
 
 Reviewed commit: the commit that carries the audit tag `audit-2026-11-15` (private dev commit `96d4225`). Since the tag, the only change under `contracts/src` is NatSpec comments (`git diff audit-2026-11-15 -- contracts/src`). `contracts/AUDIT-SCOPE.md` lists every contract file in scope and is checked against `contracts/src` by `.github/scripts/ci-local.sh`, so the list is exact at whichever commit is tagged. The contracts are frozen at that commit and findings are reported against it. The mainnet deployment of 2026-11-21 (addresses in the README Deployment section and `app/deployments/mainnet.json`) was built from the private dev commit `430a769`.
 
+The $OVRD token (`0x0f49c62d6b594323f7e61a8578c48d41b5e889e2` on Robinhood Chain `4663`) was issued by a launchpad. It is not one of the reviewed contracts; Overdrive's contracts only read it (staking and the burn route).
+
 In scope:
 
 - Solidity contracts under `contracts/src`, file by file in `contracts/AUDIT-SCOPE.md` (the deploy scripts under `contracts/script` are listed there as supporting files).

@@ -27,3 +27,10 @@ regexes = [
   '''^0x322F0929c4625eD5bAd873c95208D54E1c003b2d$''',
   '''^0x117cc2133c37B721F49dE2A7a74833232B3B4C0C$''',
 ]
+
+[[allowlists]]
+description = "The $OVRD token on Robinhood Chain (4663): a public contract address, external.ovrd in app/deployments/mainnet.json, read live on chain: exact value"
+regexTarget = "secret"
+regexes = [
+  '''^0x0f49c62d6b594323f7e61a8578c48d41b5e889e2$''',
+]

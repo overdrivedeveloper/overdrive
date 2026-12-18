@@ -51,7 +51,8 @@ export const DEPLOYMENTS: readonly DeploymentAddresses[] = [
     "pythCore": "0x8250f4aF4B972684F7b336503E2D6dFeDeB1487a",
     "permit2": "0x000000000022D473030F116dDEE9F6B43aC78BA3",
     "entryPoint": "0x0000000071727De22E5E9d8BAf0edAc6f37da032",
-    "v3Factory": "0x1f7d7550B1b028f7571E69A784071F0205FD2EfA"
+    "v3Factory": "0x1f7d7550B1b028f7571E69A784071F0205FD2EfA",
+    "ovrd": "0x0f49c62d6b594323f7e61a8578c48d41b5e889e2"
   },
   "contracts": {
     "ODMarketHours": "0x2BaC445808c8112C110d50079E7764F8aAF29161",

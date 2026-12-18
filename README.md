@@ -1,5 +1,7 @@
 # Overdrive Backend
 
+**$OVRD token address (Robinhood Chain `4663`): [`0x0f49c62d6b594323f7e61a8578c48d41b5e889e2`](https://robinhoodchain.blockscout.com/address/0x0f49c62d6b594323f7e61a8578c48d41b5e889e2)**
+
 Smart contracts and backend services for Overdrive: geared tokens on Robinhood Chain (chain ID `4663`; testnet `46630`). A gear is an ERC-20 whose value follows an underlying price raised to a fixed power (1.5, 2, 3, 0.5 or -1), fully paid in USDG.
 
 Holders are never liquidated. The cost of the gear is a daily toll, applied by shrinking a normalisation factor, so the position can lose value but never owes more than it holds. Backers fund the house book and post collateral in vaults; their vaults, not holders, face liquidation.
