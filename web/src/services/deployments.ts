@@ -15,3 +15,9 @@ export function deploymentFor(chainId: number): DeploymentFile | null {
   const pool = [...Object.values(committed), ...(import.meta.env.MODE === 'fork' ? Object.values(local) : [])];
   return pool.filter(usable).find((d) => d.chainId === chainId) ?? null;
 }
+
+/** The $OVRD token address from the committed mainnet record (top-level `ovrd`, as encodeApproval reads it), if set. */
+export function ovrdAddress(chainId = 4663): unknown {
+  const d = Object.values(committed).find((x) => (x as Partial<DeploymentFile> | null)?.chainId === chainId) as Partial<DeploymentFile> | undefined;
+  return d?.ovrd;
+}

@@ -1,11 +1,13 @@
 import {useEffect, useRef, type CSSProperties} from 'react';
 import {Dashboard} from '../components/Dashboard';
 import {GrowReveal} from '../components/GrowReveal';
+import {TokenBox, tokenAddress} from '../components/TokenBox';
 import {BlurWords, Eyebrow, Reveal} from '../components/ui';
 import {hero} from '../content';
 import {useReveals} from '../hooks/useReveals';
 import {clamp} from '../lib/math';
 import {onFrame} from '../lib/scroll';
+import {ovrdAddress} from '../services/deployments';
 
 /**
  * Words sharpen in, the dashboard rises between two foreground boulders,
@@ -18,6 +20,8 @@ export function Hero({reduced}: {reduced: boolean}) {
   const copy = useRef<HTMLDivElement>(null);
   const stones = useRef<(HTMLDivElement | null)[]>([]);
   const board = useRef<HTMLDivElement>(null);
+  // Set once the token launch commit adds `ovrd` to the mainnet record; until then the box renders nothing.
+  const token = tokenAddress(ovrdAddress());
 
   useEffect(() => {
     if (reduced) return;
@@ -41,7 +45,7 @@ export function Hero({reduced}: {reduced: boolean}) {
     <section ref={root} id="top" className="relative h-[100svh] min-h-[680px] overflow-hidden bg-fog">
       <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(120%_70%_at_50%_0%,#ffffff_0%,rgba(255,255,255,0)_60%)]" />
 
-      <div ref={copy} className="relative z-10 mx-auto flex max-w-4xl flex-col items-center px-5 pt-[clamp(6.5rem,15vh,9.5rem)] text-center will-change-transform">
+      <div ref={copy} className={`relative mx-auto flex max-w-4xl ${token ? 'z-[25]' : 'z-10'} flex-col items-center px-5 pt-[clamp(6.5rem,15vh,9.5rem)] text-center will-change-transform`}>
         <Reveal margin="0%">
           <Eyebrow className="text-stone">
             <BlurWords text={hero.eyebrow} />
@@ -54,12 +58,13 @@ export function Hero({reduced}: {reduced: boolean}) {
           <p className="mx-auto mt-5 max-w-md text-body text-stone">
             <BlurWords text={hero.sub} delay={500} />
           </p>
+          <TokenBox address={token} />
         </Reveal>
       </div>
 
       <div
         ref={board}
-        className="absolute top-[clamp(25rem,52vh,34rem)] left-1/2 z-10 w-[min(1040px,92vw)] [transform:translate3d(-50%,0,0)] sm:w-[min(1040px,72vw)]"
+        className={`absolute ${token ? 'top-[clamp(27.5rem,55vh,36rem)]' : 'top-[clamp(25rem,52vh,34rem)]'} left-1/2 z-10 w-[min(1040px,92vw)] [transform:translate3d(-50%,0,0)] sm:w-[min(1040px,72vw)]`}
       >
         <div data-reveal="rise" style={{'--d': '650ms'} as CSSProperties} className="h-[min(560px,60vh)]">
           <Dashboard />
