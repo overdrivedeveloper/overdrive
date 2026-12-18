@@ -1,5 +1,11 @@
 # Changelog
 
+## Fix: list the 10 live gears and the $OVRD address in the record and README
+
+2026-12-18 (UTC) - [commit 0b2f8f3095](https://github.com/overdrivedeveloper/overdrive/commit/0b2f8f3095358d904e667b1abf0f5e08d513c1bf)
+
+Sync app/deployments/mainnet.json from chain 4663 with record-sync (10 gears, 5 markets, checksummed $OVRD address), regenerate the README Deployment section, the SDK address table and the MCP pin, state that the gears were listed and seeded on 2026-12-18, and allow the exact public gear ids, pool ids, token addresses and listing tx in the guards. The exit page CLI test now checks the mainnet refusal of --allow-incomplete, since the mainnet record is complete.
+
 ## Unreleased
 
 Nothing is released or deployed yet. What exists in the repository:
