@@ -66,3 +66,13 @@ describe("deployments", () => {
     expect(() => loadDeployment(4663, dir)).toThrow(/not 4663/);
   });
 });
+
+describe("committed mainnet record", () => {
+  test("parsesWithChecksummedOvrd", () => {
+    // The indexer refuses a record whose addresses are not EIP-55 checksummed, so the committed file must parse as is.
+    const d = loadDeployment(4663, join(import.meta.dir, "..", "deployments"));
+    expect((d.external as Record<string, string>).ovrd).toBe("0x0f49c62d6B594323f7e61A8578c48D41b5e889E2");
+    expect((d as unknown as { ovrd: string }).ovrd).toBe("0x0f49c62d6B594323f7e61A8578c48D41b5e889E2");
+    expect(d.gears.length).toBe(10);
+  });
+});

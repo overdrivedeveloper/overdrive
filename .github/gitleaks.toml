@@ -34,3 +34,19 @@ regexTarget = "secret"
 regexes = [
   '''^0x0f49c62d6b594323f7e61a8578c48d41b5e889e2$''',
 ]
+
+[[allowlists]]
+description = "Robinhood Chain (4663) gear ERC-20 tokens listed on 2026-12-18 (public contract addresses, gears[].token in app/deployments/mainnet.json, read live from ODGearRegistry): exact values"
+regexTarget = "secret"
+regexes = [
+  '''^0xbb3eDAFc308E4334a77157691c45d215A4C83F74$''',  # ETH-CRUISE
+  '''^0x7775e3843E5632E7299D426252b400cD82c04250$''',  # ETH-SPORT
+  '''^0xecc6511274Be8B16bDfB539711BbFCBA2297f6d2$''',  # BTC-CRUISE
+  '''^0xb096178c094a78FC371Dd4c2f315fD447C523110$''',  # BTC-SPORT
+  '''^0x6954048D58ecD74A754Bc9a95d8E02273D8989Bb$''',  # NVDA-CRUISE
+  '''^0x83b91Aad2d7Af4a347cbbe18FeB26032013523E3$''',  # NVDA-SPORT
+  '''^0x827C559546cDdBccBBe66D5bbB0709CbB515eeDF$''',  # TSLA-CRUISE
+  '''^0x3B03C2fc0baf5bDB68156b27ab7D34B699AdB51A$''',  # TSLA-SPORT
+  '''^0xd016C33Be96dBB1622Cd89e9d51251Ea6d356cc4$''',  # SPY-CRUISE
+  '''^0x49EE529f13F9e147D3951c174FA05fE42C2F532e$''',  # SPY-SPORT
+]

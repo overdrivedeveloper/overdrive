@@ -77,8 +77,9 @@ test("build refuses a mainnet page with missing addresses, and refuses allow-inc
   assert.throws(() => buildPage({ deployment: { ...anvilDeployment({}) }, abiDir }), /exit page refused/, "anvil without addresses needs the flag");
   const ok = buildPage({ deployment: { ...m, contracts: ADDR }, abiDir });
   assert.equal(ok.data.complete, true);
-  const cli = spawnSync(process.execPath, [join(here, "../build.mjs")], { encoding: "utf8" });
+  const cli = spawnSync(process.execPath, [join(here, "../build.mjs"), "--allow-incomplete"], { encoding: "utf8" });
   assert.notEqual(cli.status, 0);
+  assert.match(cli.stderr, /allow-incomplete is not allowed for a mainnet page/);
 });
 
 test("revert decoding gives plain-English reasons", () => {

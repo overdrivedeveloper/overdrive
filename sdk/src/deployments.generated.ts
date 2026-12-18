@@ -52,7 +52,7 @@ export const DEPLOYMENTS: readonly DeploymentAddresses[] = [
     "permit2": "0x000000000022D473030F116dDEE9F6B43aC78BA3",
     "entryPoint": "0x0000000071727De22E5E9d8BAf0edAc6f37da032",
     "v3Factory": "0x1f7d7550B1b028f7571E69A784071F0205FD2EfA",
-    "ovrd": "0x0f49c62d6b594323f7e61a8578c48d41b5e889e2"
+    "ovrd": "0x0f49c62d6B594323f7e61A8578c48D41b5e889E2"
   },
   "contracts": {
     "ODMarketHours": "0x2BaC445808c8112C110d50079E7764F8aAF29161",
@@ -70,7 +70,68 @@ export const DEPLOYMENTS: readonly DeploymentAddresses[] = [
     "ODAgentRouter": "0x31fb51367b610e8cd9cf6998806A65d8b2112318",
     "ODPaymaster": "0x2CD96D9A2B637B983aA99A2Af8e0B80cD7ABD75D"
   },
-  "gears": []
+  "gears": [
+    {
+      "id": "0xe84f22fa75773c2d561fac3f41430599ee024a7a301bd3d6af8ee1954baaaeaa",
+      "symbol": "ETH-CRUISE",
+      "token": "0xbb3eDAFc308E4334a77157691c45d215A4C83F74",
+      "poolId": "0x0a6fc69a7c9699cd069824c9045dd620f585c091118408b15f8db07f63b41581"
+    },
+    {
+      "id": "0xe7bdd9c424160cd5b4a4d7b01a4f9aa255bc8c4a1090db0594059c7fe3644da3",
+      "symbol": "ETH-SPORT",
+      "token": "0x7775e3843E5632E7299D426252b400cD82c04250",
+      "poolId": "0x87e595e975b691c4ecc0b796af220dd8c8a11f4cd8b8b285d250ebf854dcb3a9"
+    },
+    {
+      "id": "0xa14b4a0614f28dc1c42b99cd06a4f56d06fb2eabd9f5eab7fdcb4794e3aa2e85",
+      "symbol": "BTC-CRUISE",
+      "token": "0xecc6511274Be8B16bDfB539711BbFCBA2297f6d2",
+      "poolId": "0xe2c209f50a1d16b2f36f910941894e54ae08a08eee47a8c56144572c0bb4bdbf"
+    },
+    {
+      "id": "0xe781c499d9d2fea4156437daf971bfc418ebf5227d2d62fd6872e9d4f1914b12",
+      "symbol": "BTC-SPORT",
+      "token": "0xb096178c094a78FC371Dd4c2f315fD447C523110",
+      "poolId": "0x605ed583845e9a6eed3804bec15881233be29f79626cf632d4752fe58a0e56e9"
+    },
+    {
+      "id": "0x199902e300a1642e15969e19bd732428a2b8032504c5a49c89090d5176237d92",
+      "symbol": "NVDA-CRUISE",
+      "token": "0x6954048D58ecD74A754Bc9a95d8E02273D8989Bb",
+      "poolId": "0x9c8e97d93372d26cd76233e91caa02463e5828ed1fad3c56c483a67fd635ca8b"
+    },
+    {
+      "id": "0x50431bab97af6c5d27679c60b3574600c5b4d5bd9579f71ffe24805e259405b6",
+      "symbol": "NVDA-SPORT",
+      "token": "0x83b91Aad2d7Af4a347cbbe18FeB26032013523E3",
+      "poolId": "0x198a3355585f4c4c9dbc6ab67d25e57edecc720da3a4ee009954285c2994dac5"
+    },
+    {
+      "id": "0x0045efac6286217ec5f2f18b8aa3c39a38f2bdfb180c36c2d1ceb9904b55b2d1",
+      "symbol": "TSLA-CRUISE",
+      "token": "0x827C559546cDdBccBBe66D5bbB0709CbB515eeDF",
+      "poolId": "0xd31b3011b0f5644657cecc4242f633b0673dd1a35e70663675b51ac60e079d78"
+    },
+    {
+      "id": "0x9c18b7711f3143c6349d13c0196d42e278053a0b78a03f4aa265743d8a77a1a0",
+      "symbol": "TSLA-SPORT",
+      "token": "0x3B03C2fc0baf5bDB68156b27ab7D34B699AdB51A",
+      "poolId": "0xa3fe79358b1dd777cc77985e06c7bd67aebe2c9cd102612f4b92733f7090e9fa"
+    },
+    {
+      "id": "0x4beee72626876e5cb34454a3b6f76864d276283b916b32190f139d31d82cca94",
+      "symbol": "SPY-CRUISE",
+      "token": "0xd016C33Be96dBB1622Cd89e9d51251Ea6d356cc4",
+      "poolId": "0x7b82ea3c59c743031c10b845350cad113d06ce8d1cc8d3c47b00e75349ba1c81"
+    },
+    {
+      "id": "0x08dbf5cdd2f9b0dda5f5cc779fdf42f507af6aec67bb0a10cc6150c804f140e5",
+      "symbol": "SPY-SPORT",
+      "token": "0x49EE529f13F9e147D3951c174FA05fE42C2F532e",
+      "poolId": "0xb1057e5c0cc8d16a762be13bcbf632ce013e79a7f59388cdf51d7c489a63568e"
+    }
+  ]
 }
 ];
 

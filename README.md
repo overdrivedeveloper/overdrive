@@ -2,11 +2,13 @@
 
 **$OVRD token address (Robinhood Chain `4663`): [`0x0f49c62d6b594323f7e61a8578c48d41b5e889e2`](https://robinhoodchain.blockscout.com/address/0x0f49c62d6b594323f7e61a8578c48d41b5e889e2)**
 
+**Docs: [how Overdrive works](https://get-overdrive.com/how-it-works)**
+
 Smart contracts and backend services for Overdrive: geared tokens on Robinhood Chain (chain ID `4663`; testnet `46630`). A gear is an ERC-20 whose value follows an underlying price raised to a fixed power (1.5, 2, 3, 0.5 or -1), fully paid in USDG.
 
 Holders are never liquidated. The cost of the gear is a daily toll, applied by shrinking a normalisation factor, so the position can lose value but never owes more than it holds. Backers fund the house book and post collateral in vaults; their vaults, not holders, face liquidation.
 
-Status: deployed to Robinhood Chain mainnet on 2026-11-21 (addresses in Deployment below); no gear is listed yet, listing goes through the 48 hour timelock. Unaudited. Do not rely on it with funds. The security model, privileged roles and known issues are in [SECURITY.md](SECURITY.md); internal review records are in [security/](security/).
+Status: deployed on Robinhood Chain mainnet (addresses in Deployment below). 10 gears (BTC, ETH, NVDA, SPY and TSLA, each CRUISE and SPORT) were listed and seeded on 2026-12-18 ([listing tx](https://robinhoodchain.blockscout.com/tx/0x11edef2f0fff1f41087b9754cbbb31b3071c10ff0fe61d2e91202caad46e4dfa)); the $OVRD token is `0x0f49c62d6B594323f7e61A8578c48D41b5e889E2`. Unaudited. Do not rely on it with funds. The security model, privileged roles and known issues are in [SECURITY.md](SECURITY.md); the review history is in [security/AUDITS.md](security/AUDITS.md).
 
 ## Layout
 
@@ -148,6 +150,16 @@ The cores are non-upgradeable. Admin actions go through a 48 hour timelock; the 
 | `ODFees` | [`0xFADC1aB6b7EFbECdc9663Be805A45B203fd386AE`](https://robinhoodchain.blockscout.com/address/0xFADC1aB6b7EFbECdc9663Be805A45B203fd386AE) | [match](https://repo.sourcify.dev/4663/0xFADC1aB6b7EFbECdc9663Be805A45B203fd386AE) |
 | `ODAgentRouter` | [`0x31fb51367b610e8cd9cf6998806A65d8b2112318`](https://robinhoodchain.blockscout.com/address/0x31fb51367b610e8cd9cf6998806A65d8b2112318) | [match](https://repo.sourcify.dev/4663/0x31fb51367b610e8cd9cf6998806A65d8b2112318) |
 | `ODPaymaster` | [`0x2CD96D9A2B637B983aA99A2Af8e0B80cD7ABD75D`](https://robinhoodchain.blockscout.com/address/0x2CD96D9A2B637B983aA99A2Af8e0B80cD7ABD75D) | [match](https://repo.sourcify.dev/4663/0x2CD96D9A2B637B983aA99A2Af8e0B80cD7ABD75D) |
+| gear `ETH-CRUISE` | [`0xbb3eDAFc308E4334a77157691c45d215A4C83F74`](https://robinhoodchain.blockscout.com/address/0xbb3eDAFc308E4334a77157691c45d215A4C83F74) | n/a |
+| gear `ETH-SPORT` | [`0x7775e3843E5632E7299D426252b400cD82c04250`](https://robinhoodchain.blockscout.com/address/0x7775e3843E5632E7299D426252b400cD82c04250) | n/a |
+| gear `BTC-CRUISE` | [`0xecc6511274Be8B16bDfB539711BbFCBA2297f6d2`](https://robinhoodchain.blockscout.com/address/0xecc6511274Be8B16bDfB539711BbFCBA2297f6d2) | n/a |
+| gear `BTC-SPORT` | [`0xb096178c094a78FC371Dd4c2f315fD447C523110`](https://robinhoodchain.blockscout.com/address/0xb096178c094a78FC371Dd4c2f315fD447C523110) | n/a |
+| gear `NVDA-CRUISE` | [`0x6954048D58ecD74A754Bc9a95d8E02273D8989Bb`](https://robinhoodchain.blockscout.com/address/0x6954048D58ecD74A754Bc9a95d8E02273D8989Bb) | n/a |
+| gear `NVDA-SPORT` | [`0x83b91Aad2d7Af4a347cbbe18FeB26032013523E3`](https://robinhoodchain.blockscout.com/address/0x83b91Aad2d7Af4a347cbbe18FeB26032013523E3) | n/a |
+| gear `TSLA-CRUISE` | [`0x827C559546cDdBccBBe66D5bbB0709CbB515eeDF`](https://robinhoodchain.blockscout.com/address/0x827C559546cDdBccBBe66D5bbB0709CbB515eeDF) | n/a |
+| gear `TSLA-SPORT` | [`0x3B03C2fc0baf5bDB68156b27ab7D34B699AdB51A`](https://robinhoodchain.blockscout.com/address/0x3B03C2fc0baf5bDB68156b27ab7D34B699AdB51A) | n/a |
+| gear `SPY-CRUISE` | [`0xd016C33Be96dBB1622Cd89e9d51251Ea6d356cc4`](https://robinhoodchain.blockscout.com/address/0xd016C33Be96dBB1622Cd89e9d51251Ea6d356cc4) | n/a |
+| gear `SPY-SPORT` | [`0x49EE529f13F9e147D3951c174FA05fE42C2F532e`](https://robinhoodchain.blockscout.com/address/0x49EE529f13F9e147D3951c174FA05fE42C2F532e) | n/a |
 | Timelock | [`0xEe7f7A13DB23922Ebb5cb4262CaC0858a0f161d7`](https://robinhoodchain.blockscout.com/address/0xEe7f7A13DB23922Ebb5cb4262CaC0858a0f161d7) | [match](https://repo.sourcify.dev/4663/0xEe7f7A13DB23922Ebb5cb4262CaC0858a0f161d7) |
 | Owner Safe | [`0x176F3d70fB5f10A90f0Ed822A6BB7910485f8A27`](https://robinhoodchain.blockscout.com/address/0x176F3d70fB5f10A90f0Ed822A6BB7910485f8A27) | n/a |
 | Guardian Safe | [`0x1818B7DA01e1F36E54FdFdA15Ac6212762cAb483`](https://robinhoodchain.blockscout.com/address/0x1818B7DA01e1F36E54FdFdA15Ac6212762cAb483) | n/a |
