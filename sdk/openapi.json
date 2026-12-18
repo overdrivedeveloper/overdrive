@@ -47,58 +47,6 @@
           "ok"
         ]
       },
-      "HealthV1": {
-        "type": "object",
-        "properties": {
-          "ok": {
-            "type": "boolean",
-            "enum": [
-              true
-            ]
-          },
-          "status": {
-            "type": "string",
-            "enum": [
-              "ok",
-              "degraded"
-            ]
-          },
-          "lagBlocks": {
-            "type": [
-              "integer",
-              "null"
-            ]
-          },
-          "degradedOverBlocks": {
-            "type": "integer"
-          },
-          "eventsPerMinute": {
-            "type": [
-              "number",
-              "null"
-            ]
-          },
-          "lastIndexedBlock": {
-            "type": "string"
-          },
-          "lastOk": {
-            "type": [
-              "string",
-              "null"
-            ],
-            "description": "ISO 8601 time."
-          }
-        },
-        "required": [
-          "ok",
-          "status",
-          "lagBlocks",
-          "degradedOverBlocks",
-          "eventsPerMinute",
-          "lastIndexedBlock",
-          "lastOk"
-        ]
-      },
       "Status": {
         "type": "object",
         "properties": {
@@ -4458,27 +4406,6 @@
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/Health"
-                }
-              }
-            }
-          }
-        }
-      }
-    },
-    "/v1/health": {
-      "get": {
-        "summary": "Health with indexer lag",
-        "description": "Status is ok when the indexer is at most 30 blocks behind the chain head, degraded when it is further behind or has not reported.",
-        "tags": [
-          "system"
-        ],
-        "responses": {
-          "200": {
-            "description": "OK",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/HealthV1"
                 }
               }
             }

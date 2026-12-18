@@ -9,20 +9,6 @@ export interface Operations {
       };
     };
   };
-  "GET /v1/health": {
-    responses: {
-      200: {
-        ok: true;
-        status: "ok" | "degraded";
-        lagBlocks: number | null;
-        degradedOverBlocks: number;
-        eventsPerMinute: number | null;
-        lastIndexedBlock: string;
-        /** ISO 8601 time. */
-        lastOk: string | null;
-      };
-    };
-  };
   "GET /v1/status": {
     responses: {
       200: {
@@ -1566,7 +1552,6 @@ export interface Operations {
 export type OperationKey = keyof Operations;
 export const OPERATION_KEYS: readonly OperationKey[] = [
   "GET /health",
-  "GET /v1/health",
   "GET /v1/status",
   "GET /v1/config",
   "GET /v1/gears",

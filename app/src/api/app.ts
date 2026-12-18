@@ -102,7 +102,7 @@ export function createApiApp(deps: ApiDependencies, options: { compat?: boolean 
   }));
 
   const quotes = quoteServiceOf(deps);
-  registerHealthRoutes(app, deps);
+  registerHealthRoutes(app);
   registerStatusRoutes(app, deps);
   registerConfigRoutes(app, deps);
   registerGearRoutes(app, deps);
