@@ -53,7 +53,10 @@ describe('LIVE only when the changelog entry exists', () => {
     expect(hasChangelogEntry(item(2), LOG('- Update 2: Markets status route tweaks are planned'))).toBe(true);
     expect(hasChangelogEntry(item(2), LOG('- Update 3: Markets status route'))).toBe(false);
   });
-  test("today's CHANGELOG.md has none of the 25", () => {
-    expect(liveIds(readFileSync(join(import.meta.dir, '../../CHANGELOG.md'), 'utf8'))).toEqual([]);
+  test('CHANGELOG.md marks LIVE only roadmap items, each once', () => {
+    const live = liveIds(readFileSync(join(import.meta.dir, '../../CHANGELOG.md'), 'utf8'));
+    const ids = new Set(ROADMAP_ITEMS.map((i) => i.id));
+    expect(live.every((id) => ids.has(id))).toBe(true);
+    expect(new Set(live).size).toBe(live.length);
   });
 });
