@@ -1,5 +1,11 @@
 # Changelog
 
+## Fix: add a Docs link to the nav, the mobile menu and the footer
+
+2026-12-18 (UTC) - [commit 6cc1553e0e](https://github.com/overdrivedeveloper/overdrive/commit/6cc1553e0e9c3a9c96c0b4993980abb5cf48767d)
+
+add a Docs link to the nav, the mobile menu and the footer
+
 ## Update 3: Clear closed and stale price errors
 
 2026-12-18 (UTC) - [commit e57038cef5](https://github.com/overdrivedeveloper/overdrive/commit/e57038cef5c5acc5b3cb60dcc85743bcc37781d5)
