@@ -21,7 +21,6 @@ import { registerGovernorRoutes } from "./routes/governor";
 import { registerHolderRoutes } from "./routes/holder";
 import { registerStatsRoutes } from "./routes/stats";
 import { registerHealthRoutes } from "./routes/health";
-import { registerMarketsStatusRoutes } from "./routes/markets-status";
 import { registerHedgeRoutes } from "./routes/hedges";
 import { registerIntentRoutes } from "./routes/intent";
 import { registerIntentActionRoutes } from "./routes/intent-actions";
@@ -105,7 +104,6 @@ export function createApiApp(deps: ApiDependencies, options: { compat?: boolean 
   const quotes = quoteServiceOf(deps);
   registerHealthRoutes(app, deps);
   registerStatusRoutes(app, deps);
-  registerMarketsStatusRoutes(app, deps);
   registerConfigRoutes(app, deps);
   registerGearRoutes(app, deps);
   registerGearHistoryRoutes(app, deps);

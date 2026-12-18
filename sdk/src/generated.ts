@@ -77,33 +77,6 @@ export interface Operations {
       };
     };
   };
-  "GET /v1/markets/status": {
-    responses: {
-      200: {
-        asOfBlock: string;
-        /** ISO 8601 time. */
-        asOf: string;
-        stale: boolean;
-        /** Decimals of raw amounts: USDG 6, gear tokens 18, WAD values 18. */
-        decimals: {
-          usdg: 6;
-          token: 18;
-          value: 18;
-        };
-        markets: Array<{
-          symbol: string;
-          kind: "stock" | "crypto";
-          state: "open" | "closed" | "paused";
-          session: "regular" | "extended" | "always_on" | "closed";
-          /** ISO 8601 time. */
-          nextOpenUtc: string | null;
-          /** ISO 8601 time. */
-          nextCloseUtc: string | null;
-          pauseReason: string | null;
-        }>;
-      };
-    };
-  };
   "GET /v1/config": {
     responses: {
       200: {
@@ -1595,7 +1568,6 @@ export const OPERATION_KEYS: readonly OperationKey[] = [
   "GET /health",
   "GET /v1/health",
   "GET /v1/status",
-  "GET /v1/markets/status",
   "GET /v1/config",
   "GET /v1/gears",
   "GET /v1/gears/{id}",

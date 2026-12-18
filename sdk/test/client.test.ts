@@ -25,7 +25,6 @@ const ADDR = "0x00000000000000000000000000000000000a11ce";
 const CALLS: Record<OperationKey, { run: (c: Overdrive) => Promise<unknown>; method: string; url: RegExp }> = {
   "GET /health": { run: (c) => c.health(), method: "GET", url: /^\/health$/ },
   "GET /v1/health": { run: (c) => c.indexerHealth(), method: "GET", url: /^\/v1\/health$/ },
-  "GET /v1/markets/status": { run: (c) => c.marketsStatus(), method: "GET", url: /^\/v1\/markets\/status$/ },
   "GET /v1/status": { run: (c) => c.status(), method: "GET", url: /^\/v1\/status$/ },
   "GET /v1/config": { run: (c) => c.config(), method: "GET", url: /^\/v1\/config$/ },
   "GET /v1/gears": { run: (c) => c.gears(), method: "GET", url: /^\/v1\/gears$/ },
