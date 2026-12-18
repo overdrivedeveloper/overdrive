@@ -1,5 +1,11 @@
 # Changelog
 
+## Fix: let released updates show as LIVE on the roadmap instead of expecting none
+
+2026-12-19 (UTC) - [commit f246201d89](https://github.com/overdrivedeveloper/overdrive/commit/f246201d89a2c59f42e594d94a06849d5ddf2c8a)
+
+let released updates show as LIVE on the roadmap instead of expecting none
+
 ## Fix: add a Docs link to the nav, the mobile menu and the footer
 
 2026-12-18 (UTC) - [commit 6cc1553e0e](https://github.com/overdrivedeveloper/overdrive/commit/6cc1553e0e9c3a9c96c0b4993980abb5cf48767d)
