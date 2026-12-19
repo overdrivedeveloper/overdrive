@@ -1,3 +1,5 @@
+<p align="center"><img src=".github/assets/banner.webp" alt="Overdrive: geared tokens on Robinhood Chain" width="100%"></p>
+
 # Overdrive Backend
 
 **$OVRD token address (Robinhood Chain `4663`): [`0x0f49c62d6b594323f7e61a8578c48d41b5e889e2`](https://robinhoodchain.blockscout.com/address/0x0f49c62d6b594323f7e61a8578c48d41b5e889e2)**
