@@ -410,7 +410,9 @@ check "  ... the slice caps Overdrive at 1536M and the long-running units fit in
   echo "sum of MemoryMax: ${sum}M"; [ "$sum" -le 1536 ]' _ "$U"
 check "  ... no unit uses /usr/local, ports are only 38101/38102" bash -c '! grep -rqiE "/usr/local" "$1" && ! grep -rE "[^0-9]3[0-9]{4}[^0-9]" "$1" | grep -vE "3810[12]" | grep -q .' _ "$U"
 if command -v systemd-analyze >/dev/null 2>&1; then
-  check "  ... systemd-analyze verify is clean" bash -c 'cd "$1" && systemd-analyze verify --man=no ./*.service ./*.timer ./*.target ./*.slice 2>&1 | grep -v "not found\|/opt/overdrive" | grep -q . && exit 1 || exit 0' _ "$U"
+  # Only our own unit files count: verify also loads the host's units, and a host systemd upgrade can make those warn
+  # (2026-12-19: xfs_scrub "CPUAccounting= has been removed" failed every gate on the server).
+  check "  ... systemd-analyze verify is clean" bash -c 'cd "$1" && systemd-analyze verify --man=no ./*.service ./*.timer ./*.target ./*.slice 2>&1 | grep -v "not found\|/opt/overdrive" | grep -v "^/usr/lib/systemd/\|^/lib/systemd/\|^/etc/systemd/" | grep -q . && exit 1 || exit 0' _ "$U"
 else
   echo "skip systemd-analyze verify: not available on this machine (the key checks above ran)"
 fi
