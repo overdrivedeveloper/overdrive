@@ -92,9 +92,9 @@ run "no host and no --local: usage, exit 2"   2 "deploy.sh --ref" "" --check
 
 
 # ---------------------------------------------------------------- a small repo (two commits) and a fake provisioned root
-G="$T/src"; mkdir -p "$G/app/src" "$G/app/python/vol-engine" "$G/app/python/risk-sim"
+G="$T/src"; mkdir -p "$G/app/src" "$G/app/python/vol-engine" "$G/app/python/risk-sim" "$G/sdk/src"
 git -C "$G" init -q
-printf 'export const x = 1;\n' >"$G/app/src/x.ts"; echo 'x = 1' >"$G/app/python/vol-engine/x.py"; echo 'y = 1' >"$G/app/python/risk-sim/y.py"; echo MIT >"$G/LICENSE"; echo readme >"$G/README.md"
+printf 'export const x = 1;\n' >"$G/app/src/x.ts"; echo 'x = 1' >"$G/app/python/vol-engine/x.py"; echo 'y = 1' >"$G/app/python/risk-sim/y.py"; echo 'export const t = 1;' >"$G/sdk/src/tollMath.ts"; echo MIT >"$G/LICENSE"; echo readme >"$G/README.md"
 gc() { git -C "$G" -c user.name=t -c user.email=t@t -c commit.gpgsign=false commit -q "$@"; }
 git -C "$G" add -A && gc -m one; SHA1="$(git -C "$G" rev-parse HEAD)"
 echo 'export const x = 2;' >"$G/app/src/x.ts"; git -C "$G" add -A && gc -m two; SHA2="$(git -C "$G" rev-parse HEAD)"
@@ -119,7 +119,7 @@ snapshot() { (cd "$1" && find . -path ./own.log -prune -o -print | LC_ALL=C sort
 # ---------------------------------------------------------------- B: release dirs (umask, bare repo, retry)
 out="$(umask 077; DEPLOY_SH_SOURCE_ONLY=1 bash -c '. "$1"; umask; stage_release "$2" "$3" "$4" "$5" && echo staged' _ "$DEPLOY" "$T/queue.git" "$SHA1" "$T/rel1" "$T/dep" 2>&1)"
 check "stage_release: umask 022 over the caller's 077, works from a bare repo" bash -c '[ "$(printf "%s" "$1" | head -1)" = 0022 ] && printf "%s" "$1" | grep -qx staged' _ "$out"
-check "release dir drwxr-xr-x, files -rw-r--r--, vol-engine and risk-sim shipped" bash -c '[ "$(ls -ld "$1" | cut -c1-10)" = drwxr-xr-x ] && [ "$(ls -l "$1/app/deployments/4663.json" | cut -c1-10)" = -rw-r--r-- ] && [ -f "$1/app/python/vol-engine/x.py" ] && [ -f "$1/app/python/risk-sim/y.py" ]' _ "$T/rel1"
+check "release dir drwxr-xr-x, files -rw-r--r--, vol-engine, risk-sim and sdk/src shipped" bash -c '[ "$(ls -ld "$1" | cut -c1-10)" = drwxr-xr-x ] && [ "$(ls -l "$1/app/deployments/4663.json" | cut -c1-10)" = -rw-r--r-- ] && [ -f "$1/app/python/vol-engine/x.py" ] && [ -f "$1/app/python/risk-sim/y.py" ] && [ -f "$1/sdk/src/tollMath.ts" ]' _ "$T/rel1"
 cat >"$T/flaky" <<'EOF'
 #!/bin/bash
 n=$(( $(cat "$1" 2>/dev/null || echo 0) + 1 )); echo "$n" >"$1"; [ "$n" -ge "$2" ]

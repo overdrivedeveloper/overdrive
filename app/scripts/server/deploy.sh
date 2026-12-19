@@ -18,7 +18,8 @@
 #
 # A deploy:
 #   1. takes the build lock (builds on this box run ONE at a time, so a deploy never starves the other project);
-#   2. ships the committed tree at <ref> (git archive of app/, which holds app/python/vol-engine and app/python/risk-sim; uncommitted changes never ship) plus
+#   2. ships the committed tree at <ref> (git archive of app/, which holds app/python/vol-engine and app/python/risk-sim, and
+#      sdk/src, which app imports at runtime: the MCP toll_estimate tool uses sdk/src/tollMath.ts; uncommitted changes never ship) plus
 #      app/deployments/<chain id>.json (from OVERDRIVE_DEPLOYMENTS_SRC) to /opt/overdrive/releases/<UTC time>-<sha12>;
 #   3. checks /etc/overdrive/overdrive.env (no CHANGE_ME left, NETWORK/CHAIN_ID/DEPLOYMENT_FILE agree, RPC answers that chain
 #      id, oracle address matches the deployment file, no raw key in any env file) and every keystore in /etc/overdrive/keys
@@ -77,7 +78,7 @@ stage_release() {
   local root="$1" sha="$2" dir="$3" dep="$4" name="${5:-4663.json}"
   mkdir -m 0755 "$dir" || return 1
   chmod 0755 "$dir" || return 1
-  git -C "$root" archive --format=tar "$sha" app LICENSE README.md 2>/dev/null | tar -xf - -C "$dir" --no-same-owner \
+  git -C "$root" archive --format=tar "$sha" app sdk/src LICENSE README.md 2>/dev/null | tar -xf - -C "$dir" --no-same-owner \
     || { git -C "$root" archive --format=tar "$sha" app | tar -xf - -C "$dir" --no-same-owner || return 1; }
   mkdir -p "$dir/app/deployments" && chmod 0755 "$dir/app/deployments" || return 1
   cat "$dep/$name" >"$dir/app/deployments/$name" || return 1
@@ -559,7 +560,7 @@ if [[ "$LOCAL" == 1 ]]; then
   stage_release "$ROOT" "$SHA" "$BASE_DIR/releases/$REL" "$DEP_SRC" "$DEP_NAME" || { abandon_release "$BASE_DIR" "$REL"; die_unswitched "could not write the release dir $BASE_DIR/releases/$REL"; }
 else
   log "deploying ${SHA:0:12} to $HOST as release $REL"
-  git -C "$ROOT" archive --format=tar "$SHA" app LICENSE README.md | gzip -c \
+  git -C "$ROOT" archive --format=tar "$SHA" app sdk/src LICENSE README.md | gzip -c \
     | ssh_ "set -e; umask 022; test -d /opt/overdrive/releases || { echo 'not provisioned: run deploy.sh --provision first' >&2; exit 1; }; mkdir -m 0755 /opt/overdrive/releases/$REL; tar -xzf - -C /opt/overdrive/releases/$REL --no-same-owner" \
     || die_unswitched "upload to $HOST failed"
   ssh_ "umask 022; mkdir -p /opt/overdrive/releases/$REL/app/deployments"
