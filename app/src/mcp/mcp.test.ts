@@ -6,7 +6,7 @@ import { buildMcp, toolsFor } from "./index";
 import { fakeApi, idOf, NOW_MS, NOW_S, OWNER, rig, MARKET_TSLA } from "./test-support";
 
 const names = (server: { listing: Array<{ name: string }> }) => server.listing.map((t) => t.name).sort();
-const READ = ["od_exit", "od_explain_quote", "od_gear_info", "od_gears", "od_governor", "od_list_gears", "od_market_status", "od_positions", "od_quote", "od_toll_estimate"];
+const READ = ["od_exit", "od_gear_info", "od_gears", "od_governor", "od_list_gears", "od_market_status", "od_positions", "od_quote"];
 const ALL = [...READ, "od_back", "od_buy_gear", "od_sell_gear"].sort();
 
 describe("R1 modes", () => {
@@ -64,7 +64,7 @@ describe("protocol", () => {
     expect((await call({ jsonrpc: "2.0", id: 1, method: "initialize", params: { protocolVersion: "2025-06-18" } })).result.serverInfo.name).toBe("overdrive");
     expect(await call({ jsonrpc: "2.0", method: "notifications/initialized" })).toBeNull();
     const listed = (await call({ jsonrpc: "2.0", id: 2, method: "tools/list" })).result.tools;
-    expect(listed.length).toBe(10);
+    expect(listed.length).toBe(8);
     expect(listed.every((t: any) => t.annotations.readOnlyHint === true)).toBe(true);
     const ok = (await call({ jsonrpc: "2.0", id: 3, method: "tools/call", params: { name: "od_quote", arguments: { gear: "TSLA-SPORT", side: "buy", usdg: "1000000" } } })).result;
     expect(ok.isError).toBe(false);

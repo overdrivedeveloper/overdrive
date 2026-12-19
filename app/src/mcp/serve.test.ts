@@ -28,7 +28,7 @@ describe("R1 hosted server", () => {
     const app = createMcpHttpApp(server, { token: undefined, allowedOrigins: [], readOnly: true, peerAddress: () => "203.0.113.5" });
     const listed = await (await post(app, rpc("tools/list"))).json() as any;
     const names = listed.result.tools.map((t: any) => t.name);
-    expect(names).toEqual(["od_gears", "od_quote", "od_positions", "od_governor", "od_exit", "od_list_gears", "od_market_status", "od_gear_info", "od_toll_estimate", "od_explain_quote"]);
+    expect(names).toEqual(["od_gears", "od_quote", "od_positions", "od_governor", "od_exit", "od_list_gears", "od_market_status", "od_gear_info"]);
     for (const w of ["od_buy_gear", "od_sell_gear", "od_back"]) {
       const res = await (await post(app, rpc("tools/call", { name: w, arguments: {} }))).json() as any;
       expect(res.error).toBeTruthy();

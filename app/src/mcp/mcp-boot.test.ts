@@ -70,7 +70,7 @@ test("http_read_only_and_stdio_send_inside_policy", async () => {
     const call = async (message: object) => (await (await fetch(`http://127.0.0.1:${mcpPort}/mcp`, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(message) })).json()) as any;
     await until(async () => { const r = await call({ jsonrpc: "2.0", id: 1, method: "tools/list" }); return r.result ? r : undefined; }).catch((e) => { throw new Error(`${e}: ${mcpErr}`); });
     const listed = await call({ jsonrpc: "2.0", id: 2, method: "tools/list" });
-    expect(listed.result.tools.map((t: any) => t.name).sort()).toEqual(["od_exit", "od_explain_quote", "od_gear_info", "od_gears", "od_governor", "od_list_gears", "od_market_status", "od_positions", "od_quote", "od_toll_estimate"]);
+    expect(listed.result.tools.map((t: any) => t.name).sort()).toEqual(["od_exit", "od_gear_info", "od_gears", "od_governor", "od_list_gears", "od_market_status", "od_positions", "od_quote"]);
     const quote = await call({ jsonrpc: "2.0", id: 3, method: "tools/call", params: { name: "od_quote", arguments: { gear: "TSLA-SPORT", side: "buy", usdg: "5000000" } } });
     expect(quote.result.isError).toBe(false);
     expect(quote.result.structuredContent.data.gear).toBe("TSLA-SPORT");
@@ -113,7 +113,7 @@ test("http_read_only_and_stdio_send_inside_policy", async () => {
   ], 9000);
   const byId = (id: number) => replies.find((m) => m.id === id);
   expect(err).toContain(`mode send for agent ${agentAddress}`);
-  expect(byId(1).result.tools.length).toBe(13);
+  expect(byId(1).result.tools.length).toBe(11);
   const sent = byId(2).result;
   expect(sent.isError ? JSON.stringify(sent.structuredContent) : false).toBe(false);
   expect(sent.structuredContent.status).toBe("sent");
