@@ -8,7 +8,9 @@
     shared libraries may keep a range;
   - runtimes: bun, node, python and foundry are pinned exactly in CI (workflow env), `.github/.tool-versions`, `app/python/.python-version`
     and the `packageManager` / `engines` fields of app, sdk and mcp, and all of them agree;
-  - CI: every `uses:` in .github/workflows is pinned to a full commit SHA, and every workflow sets `permissions:`.
+  - CI: every `uses:` in .github/workflows is pinned to a full commit SHA, and every workflow sets `permissions:`;
+  - private files: a test that reads the word denylist (left out of the public copy) checks that it exists first,
+    so the same test passes in the private repo and in public CI.
 """
 import json
 import pathlib
@@ -145,6 +147,22 @@ for pkg_dir in ("app", "sdk", "sdk/mcp"):
         bad(f"{pkg_dir}/package.json: engines.node must be {pins['nodejs']}")
     if pkg_dir in ("sdk/mcp", "sdk") and "node" not in eng:
         bad(f"{pkg_dir}/package.json: engines.node is missing")
+
+
+# ---- tests that read a file the public sync leaves out must check that it exists first
+PRIVATE_ONLY = (".githooks/public-guard.denylist",)
+GUARDS = ("existsSync", "-f ", "os.path.exists", ".exists()", "test -e", "-e ")
+for top in ("app", "sdk", "web", "scripts", ".github/scripts"):
+    base = ROOT / top
+    if not base.is_dir():
+        continue
+    for f in base.rglob("*"):
+        if not f.is_file() or "node_modules" in f.parts or not re.search(r"(\.test\.(ts|tsx|mjs|js|sh)|_test\.py)$", f.name):
+            continue
+        text = f.read_text(errors="ignore")
+        name = next((x for x in PRIVATE_ONLY if pathlib.Path(x).name in text), None)
+        if name and not any(g in text for g in GUARDS):
+            bad(f"{f.relative_to(ROOT)} reads {name} without checking it exists (public CI has no such file)")
 
 for p in problems:
     print(f"FAIL {p}")

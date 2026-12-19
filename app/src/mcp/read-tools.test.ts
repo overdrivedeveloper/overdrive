@@ -1,4 +1,4 @@
-import { readFileSync } from "node:fs";
+import { existsSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, test } from "bun:test";
 import { ToolError } from "./api-client";
@@ -56,9 +56,13 @@ describe("TU A10 read tools", () => {
   });
   test("fixed text passes the public denylist and has no em dash", () => {
     const text = GEAR_RISK_NOTES.join(" ");
-    const denylist = readFileSync(join(import.meta.dir, "../../../.githooks/public-guard.denylist"), "utf8").split("\n").filter((l) => l.trim() && !l.startsWith("#"));
-    expect(denylist.length).toBeGreaterThan(5);
-    for (const pattern of denylist) expect(new RegExp(pattern, "i").test(text)).toBe(false);
+    // The word denylist is private: the public sync leaves it out, so the public copy checks the em dash only.
+    const path = join(import.meta.dir, "../../../.githooks/public-guard.denylist");
+    if (existsSync(path)) {
+      const denylist = readFileSync(path, "utf8").split("\n").filter((l) => l.trim() && !l.startsWith("#"));
+      expect(denylist.length).toBeGreaterThan(5);
+      for (const pattern of denylist) expect(new RegExp(pattern, "i").test(text)).toBe(false);
+    }
     expect(text.includes(String.fromCharCode(0x2014))).toBe(false);
   });
 });
