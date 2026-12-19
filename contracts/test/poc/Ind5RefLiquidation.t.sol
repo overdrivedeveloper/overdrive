@@ -159,7 +159,9 @@ contract Ind5RefLiquidationTest is BackerFixture {
         uint256 v = _sportVault(bob); // 200% at the feed price 250
         _ref(TSLA, refP);
         bool inBand = refP >= 245.1e18 && refP <= 254.9e18;
-        bool outOfBand = refP < 244.9e18 || refP > 255.1e18;
+        // The band is measured against the reference (|p - ref| <= 2% of ref), so its upper edge is 250 / 0.98 = 255.102...,
+        // not 255.1: keep the out-of-band side clear of it.
+        bool outOfBand = refP < 244.9e18 || refP > 255.2e18;
         if (outOfBand) {
             vm.expectRevert(abi.encodeWithSelector(IODBacker.SealRefused.selector, bytes32("REF_BAND")));
             backer.sealBatch(sport, _ids(v));
