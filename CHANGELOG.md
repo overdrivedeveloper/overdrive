@@ -1,5 +1,11 @@
 # Changelog
 
+## Fix: back out "test(contracts): move the out-of-band edge in the I5-1 fuzz test clear of the real band edge"
+
+2026-12-19 (UTC) - [commit 3d75411206](https://github.com/overdrivedeveloper/overdrive/commit/3d75411206bd518ba2d6569c61eae73229ec11fe)
+
+The runner publishes no change under contracts/ (GATE_CONTRACTS=0). The test fix waits on branch test/i5-1-band-edge for a contracts release.
+
 ## Update 12: MCP read tools
 
 2026-12-19 (UTC) - [commit 2bac04bbe9](https://github.com/overdrivedeveloper/overdrive/commit/2bac04bbe9e7868bd2131a0781c2d2292560b51c)
